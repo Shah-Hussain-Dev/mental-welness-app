@@ -1,7 +1,7 @@
-const CACHE_NAME = 'yolohealth-wellness-pwa-v2';
+const CACHE_NAME = 'mental-wellness-pwa-v4';
 const STATIC_ASSETS = [
   '/manifest.webmanifest',
-  '/images/yolohealth-logo.png',
+  '/assets/aistudio/iit-logo_0eb8b1a6.jpeg',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/icons/apple-touch-icon.png',

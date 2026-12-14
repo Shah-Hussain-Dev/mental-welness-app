@@ -85,7 +85,7 @@ export function OnboardingFlow({ onComplete, onStartCheckIn }: OnboardingFlowPro
               className="flex flex-col items-center gap-4"
             >
               <div className="bg-white/95 border border-[#dce7ee] rounded-3xl px-6 py-4 shadow-sm">
-                <BrandLogo size="lg" priority />
+                <BrandLogo size="lg" priority showLabel={false} />
               </div>
 
               <div className="relative w-28 h-24 flex items-center justify-center">

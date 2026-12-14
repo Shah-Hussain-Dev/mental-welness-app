@@ -455,34 +455,50 @@ export function CheckInFlow({
           <button
             type="button"
             onClick={() => handleSelectMode('full')}
-            className="w-full bg-gradient-to-br from-[#1677b3] via-[#1387bc] to-[#0e9aa7] rounded-3xl p-6 text-left shadow-lg shadow-[#1677b3]/25 active:scale-[0.98] transition-transform relative overflow-hidden"
+            className="w-full bg-gradient-to-br from-[#1677b3] via-[#1387bc] to-[#0e9aa7] rounded-3xl p-5 sm:p-6 text-left shadow-lg shadow-[#1677b3]/25 hover:shadow-xl hover:shadow-[#1677b3]/30 active:scale-[0.985] transition-all relative overflow-hidden group"
           >
-            <div className="flex items-start justify-between gap-3 mb-3">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-white/20 border border-white/25 rounded-2xl flex items-center justify-center flex-shrink-0">
+            <div className="pointer-events-none absolute -top-10 -right-10 w-40 h-40 rounded-full bg-white/10 blur-2xl" />
+            <div className="pointer-events-none absolute -bottom-12 -left-8 w-36 h-36 rounded-full bg-[#74a43b]/20 blur-2xl" />
+
+            <div className="relative space-y-3.5">
+              <div className="flex items-center justify-between gap-3">
+                <div className="w-12 h-12 bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-inner">
                   {lockState.full.locked ? (
                     <Lock className="w-6 h-6 text-white" />
                   ) : (
                     <Sparkles className="w-6 h-6 text-white" />
                   )}
                 </div>
-                <div>
-                  <h3 className="text-xl font-bold text-white">Full Wellness Check-in</h3>
-                  <p className="text-white/90 text-sm mt-0.5">
-                    {lockState.full.locked
-                      ? 'All scales completed recently'
-                      : 'Mood, stress, anxiety & self-esteem'}
-                  </p>
-                </div>
+                <span className="px-3 py-1 bg-[#74a43b] border border-white/20 rounded-full text-xs font-semibold text-white whitespace-nowrap shrink-0 shadow-sm">
+                  {lockState.full.locked ? `${lockState.full.daysLeft}d left` : 'Recommended'}
+                </span>
               </div>
-              <span className="px-3 py-1 bg-[#74a43b] rounded-full text-xs font-semibold text-white whitespace-nowrap shrink-0 shadow-sm">
-                {lockState.full.locked ? `${lockState.full.daysLeft}d left` : 'Recommended'}
-              </span>
+
+              <div>
+                <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug">
+                  Full Wellness Check-in
+                </h3>
+                <p className="text-white/90 text-sm mt-1 leading-relaxed">
+                  {lockState.full.locked
+                    ? 'All scales completed recently'
+                    : 'Mood, stress, anxiety & self-esteem'}
+                </p>
+              </div>
+
+              <div className="pt-3 border-t border-white/20 flex items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-white/95">
+                  <Clock className="w-4 h-4 text-white/85 shrink-0" />
+                  <span>~15 minutes · 37 questions + 4 games</span>
+                </span>
+                <span className="inline-flex items-center gap-0.5 text-xs font-semibold text-white bg-white/20 border border-white/25 rounded-full px-3 py-1 shrink-0 group-hover:bg-white/30 transition-colors">
+                  <span>{lockState.full.locked ? 'View' : 'Start'}</span>
+                  <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                </span>
+              </div>
             </div>
-            <p className="text-white/90 text-sm">~15 minutes · 37 questions + 4 games</p>
           </button>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
             {cards.map((card) => {
               const Icon = card.icon;
               const lock = lockState[card.id];
@@ -491,48 +507,67 @@ export function CheckInFlow({
                   key={card.id}
                   type="button"
                   onClick={() => handleSelectMode(card.id)}
-                  className={`w-full rounded-3xl p-5 text-left border ${card.cardSurface} shadow-[0_6px_18px_-8px_rgba(22,119,179,0.14)] active:scale-[0.98] transition-all relative`}
+                  className={`w-full rounded-3xl p-5 text-left border ${card.cardSurface} shadow-[0_6px_18px_-8px_rgba(22,119,179,0.14)] active:scale-[0.985] transition-all relative flex flex-col justify-between group`}
                 >
-                  <div className="flex items-start gap-3.5 mb-3">
-                    <div
-                      className={`w-11 h-11 ${card.accentBg} rounded-2xl flex items-center justify-center flex-shrink-0`}
-                    >
-                      {lock.locked ? (
-                        <Lock className="w-5 h-5 text-white" />
-                      ) : (
-                        <Icon className={`w-5 h-5 ${card.accentText}`} />
+                  <div>
+                    <div className="flex items-start justify-between gap-3 mb-3">
+                      <div
+                        className={`w-11 h-11 ${card.accentBg} rounded-2xl flex items-center justify-center flex-shrink-0`}
+                      >
+                        {lock.locked ? (
+                          <Lock className="w-5 h-5 text-white" />
+                        ) : (
+                          <Icon className={`w-5 h-5 ${card.accentText}`} />
+                        )}
+                      </div>
+                      {lock.locked && (
+                        <span
+                          className={`text-xs font-semibold px-2.5 py-1 rounded-full flex items-center gap-1 whitespace-nowrap shrink-0 ${
+                            isDarkMode
+                              ? 'bg-[#1677b3]/20 text-[#3ea3df]'
+                              : 'bg-[#e6f3fb] text-[#1677b3]'
+                          }`}
+                        >
+                          <Clock className="w-3.5 h-3.5" />
+                          {lock.daysLeft}d left
+                        </span>
                       )}
                     </div>
-                    <div className="flex-1 min-w-0">
-                      <h3
-                        className={`text-lg font-semibold ${
-                          isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
-                        }`}
-                      >
-                        {card.title}
-                      </h3>
-                      <p
-                        className={`text-xs mt-0.5 ${
-                          isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'
-                        }`}
-                      >
-                        {card.desc}
-                      </p>
-                    </div>
-                    {lock.locked && (
-                      <span className="text-xs font-semibold text-[#1677b3] flex items-center gap-1 whitespace-nowrap">
-                        <Clock className="w-3.5 h-3.5" />
-                        {lock.daysLeft}d left
-                      </span>
-                    )}
+                    <h3
+                      className={`text-base sm:text-lg font-bold tracking-tight ${
+                        isDarkMode ? 'text-[#eaf4f8]' : 'text-[#0f2f42]'
+                      }`}
+                    >
+                      {card.title}
+                    </h3>
+                    <p
+                      className={`text-xs sm:text-sm mt-1 leading-relaxed ${
+                        isDarkMode ? 'text-[#9eb7c4]' : 'text-[#4b6b7d]'
+                      }`}
+                    >
+                      {card.desc}
+                    </p>
                   </div>
-                  <p
-                    className={`text-xs ${
-                      isDarkMode ? 'text-[#9eb7c4]/85' : 'text-[#567282]'
+
+                  <div
+                    className={`mt-4 pt-3 border-t flex items-center justify-between gap-2 ${
+                      isDarkMode ? 'border-white/10' : 'border-[#d0e3ee]/70'
                     }`}
                   >
-                    ~5 minutes · {card.meta}
-                  </p>
+                    <span
+                      className={`inline-flex items-center gap-1.5 text-xs font-medium ${
+                        isDarkMode ? 'text-[#9eb7c4]/90' : 'text-[#4b6b7d]'
+                      }`}
+                    >
+                      <Clock className="w-3.5 h-3.5 shrink-0" />
+                      <span>~5 minutes · {card.meta}</span>
+                    </span>
+                    <ChevronRight
+                      className={`w-4 h-4 shrink-0 group-hover:translate-x-0.5 transition-transform ${
+                        isDarkMode ? 'text-[#3ea3df]' : 'text-[#1677b3]'
+                      }`}
+                    />
+                  </div>
                 </button>
               );
             })}

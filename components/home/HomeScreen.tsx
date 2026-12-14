@@ -265,8 +265,8 @@ export function HomeScreen({
               : 'bg-white/90 border-[#d0e3ee]'
           }`}
         >
-          <BrandLogo isDarkMode={isDarkMode} size="md" priority />
-          <div className="flex items-center gap-2">
+          <BrandLogo isDarkMode={isDarkMode} size="md" priority showLabel showTagline />
+          <div className="flex items-center gap-2 shrink-0">
             <PWAInstallButton isDarkMode={isDarkMode} variant="compact" />
           </div>
         </div>
