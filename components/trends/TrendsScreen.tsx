@@ -74,18 +74,21 @@ function CustomChartTooltip({
     <div
       className={`rounded-2xl px-3.5 py-2.5 shadow-lg border text-xs ${
         isDarkMode
-          ? 'bg-[#2a2218] border-[#ffb757]/25 text-[#ece5de]'
-          : 'bg-white border-[#ddc4af]/60 text-[#8d654c]'
+          ? 'bg-[#13222a] border-[#223a46] text-[#eaf2f6]'
+          : 'bg-white border-[#dce7ee] text-[#133447]'
       }`}
     >
       {label && <p className="font-semibold mb-1">{label}</p>}
       <div className="space-y-1">
         {payload.map((entry, idx) => (
-          <div key={`${entry.name || 'item'}-${idx}`} className="flex items-center justify-between gap-4">
+          <div
+            key={`${entry.name || 'item'}-${idx}`}
+            className="flex items-center justify-between gap-4"
+          >
             <span className="flex items-center gap-1.5 opacity-85">
               <span
                 className="w-2 h-2 rounded-full flex-shrink-0"
-                style={{ backgroundColor: entry.color || '#ffb757' }}
+                style={{ backgroundColor: entry.color || '#1677b3' }}
               />
               <span>{entry.name}</span>
             </span>
@@ -202,7 +205,7 @@ export function TrendsScreen({ isDarkMode, onBack }: TrendsScreenProps) {
         id: 'phq9',
         title: 'Mood (PHQ-9)',
         max: 27,
-        color: '#c4856f',
+        color: '#1677b3',
         latest: phq9Series.length ? phq9Series[phq9Series.length - 1] : null,
         delta: computeDelta(phq9Series, false),
       },
@@ -210,7 +213,7 @@ export function TrendsScreen({ isDarkMode, onBack }: TrendsScreenProps) {
         id: 'gad7',
         title: 'Anxiety (GAD-7)',
         max: 21,
-        color: '#a67c5f',
+        color: '#0d9488',
         latest: gad7Series.length ? gad7Series[gad7Series.length - 1] : null,
         delta: computeDelta(gad7Series, false),
       },
@@ -218,7 +221,7 @@ export function TrendsScreen({ isDarkMode, onBack }: TrendsScreenProps) {
         id: 'pss',
         title: 'Stress (PSS)',
         max: 40,
-        color: '#d4a574',
+        color: '#4f7cac',
         latest: pssSeries.length ? pssSeries[pssSeries.length - 1] : null,
         delta: computeDelta(pssSeries, false),
       },
@@ -226,7 +229,7 @@ export function TrendsScreen({ isDarkMode, onBack }: TrendsScreenProps) {
         id: 'rses',
         title: 'Self-Esteem (RSES)',
         max: 30,
-        color: '#8fbc8f',
+        color: '#74a43b',
         latest: rsesSeries.length ? rsesSeries[rsesSeries.length - 1] : null,
         delta: computeDelta(rsesSeries, true),
       },
@@ -381,11 +384,16 @@ export function TrendsScreen({ isDarkMode, onBack }: TrendsScreenProps) {
     totalActivities,
   ]);
 
-  const axisColor = isDarkMode ? '#ddc4af' : '#8d654c';
-  const gridColor = isDarkMode ? 'rgba(221, 196, 175, 0.12)' : 'rgba(141, 101, 76, 0.12)';
-  const cardClass = isDarkMode ? 'bg-[#2a2218]' : 'bg-white/85';
-  const headingClass = isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]';
-  const mutedClass = isDarkMode ? 'text-[#ece5de]/65' : 'text-[#8d654c]/65';
+  const axisColor = isDarkMode ? '#9eb7c4' : '#567282';
+  const gridColor = isDarkMode ? 'rgba(158, 183, 196, 0.14)' : 'rgba(22, 119, 179, 0.10)';
+  const cardClass = isDarkMode
+    ? 'bg-[#13222a] border border-[#223a46]'
+    : 'bg-white border border-[#dce7ee]';
+  const subSurfaceClass = isDarkMode
+    ? 'bg-[#1a2f39] border border-[#223a46]'
+    : 'bg-[#f4f8fa] border border-[#dce7ee]';
+  const headingClass = isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]';
+  const mutedClass = isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]';
 
   const visibleGameMetrics = [
     {
@@ -421,7 +429,13 @@ export function TrendsScreen({ isDarkMode, onBack }: TrendsScreenProps) {
   ].filter((m) => m.show);
 
   return (
-    <div className={`min-h-screen ${isDarkMode ? 'bg-[#1a1410]' : 'bg-[#ece5de]'} pb-28`}>
+    <div
+      className={`min-h-screen ${
+        isDarkMode
+          ? 'bg-gradient-to-b from-[#07141a] via-[#0b1b23] to-[#08151c]'
+          : 'bg-gradient-to-b from-[#dff0fa] via-[#eef6fa] to-[#f4faf6]'
+      } pb-28`}
+    >
       <div className="max-w-4xl mx-auto px-5 pt-6 pb-8 space-y-6">
         {/* Header & Range Selector */}
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -436,8 +450,8 @@ export function TrendsScreen({ isDarkMode, onBack }: TrendsScreenProps) {
           </div>
 
           <div
-            className={`inline-flex rounded-2xl p-1 ${
-              isDarkMode ? 'bg-[#2a2218]' : 'bg-white/75'
+            className={`inline-flex rounded-2xl p-1 border ${
+              isDarkMode ? 'bg-[#13222a] border-[#223a46]' : 'bg-white border-[#dce7ee]'
             } shadow-sm`}
           >
             {([7, 30, 90] as TimeRange[]).map((days) => {
@@ -449,10 +463,10 @@ export function TrendsScreen({ isDarkMode, onBack }: TrendsScreenProps) {
                   onClick={() => setTimeRange(days)}
                   className={`min-h-[40px] px-4 py-1.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap ${
                     active
-                      ? 'bg-[#ffb757] text-white shadow-sm'
+                      ? 'bg-[#1677b3] text-white shadow-sm'
                       : isDarkMode
-                      ? 'text-[#ece5de]/70 hover:text-[#ece5de]'
-                      : 'text-[#8d654c]/70 hover:text-[#8d654c]'
+                      ? 'text-[#9eb7c4] hover:text-[#eaf2f6]'
+                      : 'text-[#567282] hover:text-[#133447]'
                   }`}
                 >
                   {days}d
@@ -487,7 +501,7 @@ export function TrendsScreen({ isDarkMode, onBack }: TrendsScreenProps) {
                 </div>
 
                 {card.delta.direction === 'better' && (
-                  <span className="inline-flex items-center gap-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                  <span className="inline-flex items-center gap-0.5 text-xs font-semibold text-[#74a43b] dark:text-[#8ec450]">
                     <TrendingDown className="w-3.5 h-3.5" />
                     Better
                   </span>
@@ -520,10 +534,10 @@ export function TrendsScreen({ isDarkMode, onBack }: TrendsScreenProps) {
             </div>
             <div className="flex flex-wrap items-center gap-3 text-xs">
               {[
-                { label: 'PHQ-9', color: '#c4856f' },
-                { label: 'GAD-7', color: '#a67c5f' },
-                { label: 'PSS', color: '#d4a574' },
-                { label: 'Self-Esteem', color: '#8fbc8f' },
+                { label: 'PHQ-9', color: '#1677b3' },
+                { label: 'GAD-7', color: '#0d9488' },
+                { label: 'PSS', color: '#4f7cac' },
+                { label: 'Self-Esteem', color: '#74a43b' },
               ].map((item) => (
                 <span key={item.label} className={`flex items-center gap-1.5 ${mutedClass}`}>
                   <span
@@ -547,15 +561,26 @@ export function TrendsScreen({ isDarkMode, onBack }: TrendsScreenProps) {
           ) : (
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%" minWidth={0}>
-                <LineChart data={scoreChartData} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
+                <LineChart
+                  data={scoreChartData}
+                  margin={{ top: 8, right: 12, left: -16, bottom: 0 }}
+                >
                   <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
-                  <XAxis dataKey="date" tick={{ fill: axisColor, fontSize: 11 }} stroke={gridColor} />
-                  <YAxis tick={{ fill: axisColor, fontSize: 11 }} stroke={gridColor} domain={[0, 40]} />
+                  <XAxis
+                    dataKey="date"
+                    tick={{ fill: axisColor, fontSize: 11 }}
+                    stroke={gridColor}
+                  />
+                  <YAxis
+                    tick={{ fill: axisColor, fontSize: 11 }}
+                    stroke={gridColor}
+                    domain={[0, 40]}
+                  />
                   <Tooltip content={<CustomChartTooltip isDarkMode={isDarkMode} />} />
                   <Line
                     type="monotone"
                     dataKey="PHQ-9"
-                    stroke="#c4856f"
+                    stroke="#1677b3"
                     strokeWidth={2.5}
                     dot={{ r: 4 }}
                     connectNulls
@@ -563,7 +588,7 @@ export function TrendsScreen({ isDarkMode, onBack }: TrendsScreenProps) {
                   <Line
                     type="monotone"
                     dataKey="GAD-7"
-                    stroke="#a67c5f"
+                    stroke="#0d9488"
                     strokeWidth={2.5}
                     dot={{ r: 4 }}
                     connectNulls
@@ -571,7 +596,7 @@ export function TrendsScreen({ isDarkMode, onBack }: TrendsScreenProps) {
                   <Line
                     type="monotone"
                     dataKey="PSS"
-                    stroke="#d4a574"
+                    stroke="#4f7cac"
                     strokeWidth={2.5}
                     dot={{ r: 4 }}
                     connectNulls
@@ -579,7 +604,7 @@ export function TrendsScreen({ isDarkMode, onBack }: TrendsScreenProps) {
                   <Line
                     type="monotone"
                     dataKey="Self-Esteem"
-                    stroke="#8fbc8f"
+                    stroke="#74a43b"
                     strokeWidth={2.5}
                     dot={{ r: 4 }}
                     connectNulls
@@ -594,8 +619,12 @@ export function TrendsScreen({ isDarkMode, onBack }: TrendsScreenProps) {
         <section className={`${cardClass} rounded-3xl p-5 shadow-sm space-y-4`}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-[#ffb757]/15 flex items-center justify-center">
-                <Brain className="w-5 h-5 text-[#ffb757]" />
+              <div
+                className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+                  isDarkMode ? 'bg-[#1677b3]/20' : 'bg-[#e6f2f8]'
+                }`}
+              >
+                <Brain className={`w-5 h-5 ${isDarkMode ? 'text-[#3ea3df]' : 'text-[#1677b3]'}`} />
               </div>
               <div>
                 <h2 className={`text-lg font-semibold ${headingClass}`}>Cognitive Games Trends</h2>
@@ -622,10 +651,10 @@ export function TrendsScreen({ isDarkMode, onBack }: TrendsScreenProps) {
                   onClick={() => setGameFilter(tab.id)}
                   className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-[#ffb757] text-white shadow-sm'
+                      ? 'bg-[#1677b3] text-white shadow-sm'
                       : isDarkMode
-                      ? 'bg-[#1a1410]/60 text-[#ece5de]/70 hover:text-[#ece5de]'
-                      : 'bg-[#ece5de]/75 text-[#8d654c]/75 hover:text-[#8d654c]'
+                      ? 'bg-[#1a2f39] text-[#9eb7c4] hover:text-[#eaf2f6]'
+                      : 'bg-[#eaf2f6] text-[#567282] hover:text-[#133447]'
                   }`}
                 >
                   {tab.label}
@@ -636,12 +665,7 @@ export function TrendsScreen({ isDarkMode, onBack }: TrendsScreenProps) {
 
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3">
             {visibleGameMetrics.map((metric) => (
-              <div
-                key={metric.label}
-                className={`rounded-2xl p-3.5 ${
-                  isDarkMode ? 'bg-[#1a1410]/65' : 'bg-[#ece5de]/60'
-                }`}
-              >
+              <div key={metric.label} className={`rounded-2xl p-3.5 ${subSurfaceClass}`}>
                 <p className={`text-[11px] font-medium ${mutedClass}`}>{metric.label}</p>
                 <p className={`text-xl font-bold tabular-nums mt-0.5 ${headingClass}`}>
                   {metric.value}
@@ -661,11 +685,7 @@ export function TrendsScreen({ isDarkMode, onBack }: TrendsScreenProps) {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
               {accuracyChartData.length > 0 && (
-                <div
-                  className={`rounded-2xl p-4 ${
-                    isDarkMode ? 'bg-[#1a1410]/50' : 'bg-[#ece5de]/45'
-                  }`}
-                >
+                <div className={`rounded-2xl p-4 ${subSurfaceClass}`}>
                   <p className={`text-xs font-semibold mb-3 ${headingClass}`}>
                     Inhibition &amp; Counting Accuracy (%)
                   </p>
@@ -686,11 +706,13 @@ export function TrendsScreen({ isDarkMode, onBack }: TrendsScreenProps) {
                           tick={{ fill: axisColor, fontSize: 10 }}
                           stroke={gridColor}
                         />
-                        <Tooltip content={<CustomChartTooltip isDarkMode={isDarkMode} unitSuffix="%" />} />
+                        <Tooltip
+                          content={<CustomChartTooltip isDarkMode={isDarkMode} unitSuffix="%" />}
+                        />
                         <Line
                           type="monotone"
                           dataKey="Inhibition %"
-                          stroke="#ffb757"
+                          stroke="#74a43b"
                           strokeWidth={2.5}
                           dot={{ r: 3.5 }}
                           connectNulls
@@ -698,7 +720,7 @@ export function TrendsScreen({ isDarkMode, onBack }: TrendsScreenProps) {
                         <Line
                           type="monotone"
                           dataKey="Counting Accuracy %"
-                          stroke="#5b8db8"
+                          stroke="#1677b3"
                           strokeWidth={2.5}
                           dot={{ r: 3.5 }}
                           connectNulls
@@ -710,11 +732,7 @@ export function TrendsScreen({ isDarkMode, onBack }: TrendsScreenProps) {
               )}
 
               {spanChartData.length > 0 && (
-                <div
-                  className={`rounded-2xl p-4 ${
-                    isDarkMode ? 'bg-[#1a1410]/50' : 'bg-[#ece5de]/45'
-                  }`}
-                >
+                <div className={`rounded-2xl p-4 ${subSurfaceClass}`}>
                   <p className={`text-xs font-semibold mb-3 ${headingClass}`}>
                     Working Memory Span (0–9)
                   </p>
@@ -739,7 +757,7 @@ export function TrendsScreen({ isDarkMode, onBack }: TrendsScreenProps) {
                         <Line
                           type="monotone"
                           dataKey="Spatial Span"
-                          stroke="#8fbc8f"
+                          stroke="#1677b3"
                           strokeWidth={2.5}
                           dot={{ r: 3.5 }}
                           connectNulls
@@ -747,7 +765,7 @@ export function TrendsScreen({ isDarkMode, onBack }: TrendsScreenProps) {
                         <Line
                           type="monotone"
                           dataKey="Digit Span"
-                          stroke="#c4856f"
+                          stroke="#0d9488"
                           strokeWidth={2.5}
                           dot={{ r: 3.5 }}
                           connectNulls
@@ -765,8 +783,12 @@ export function TrendsScreen({ isDarkMode, onBack }: TrendsScreenProps) {
         <section className={`${cardClass} rounded-3xl p-5 shadow-sm space-y-4`}>
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-[#c4856f]/15 flex items-center justify-center">
-                <Heart className="w-5 h-5 text-[#c4856f]" />
+              <div
+                className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+                  isDarkMode ? 'bg-[#74a43b]/20' : 'bg-[#eef6e5]'
+                }`}
+              >
+                <Heart className={`w-5 h-5 ${isDarkMode ? 'text-[#8ec450]' : 'text-[#74a43b]'}`} />
               </div>
               <div>
                 <h2 className={`text-lg font-semibold ${headingClass}`}>Mood Trends</h2>
@@ -798,9 +820,7 @@ export function TrendsScreen({ isDarkMode, onBack }: TrendsScreenProps) {
                 {moodAnalytics.ranked.map((item) => (
                   <div
                     key={item.emotion}
-                    className={`flex items-center justify-between rounded-2xl px-4 py-3 ${
-                      isDarkMode ? 'bg-[#1a1410]/65' : 'bg-[#ece5de]/60'
-                    }`}
+                    className={`flex items-center justify-between rounded-2xl px-4 py-3 ${subSurfaceClass}`}
                   >
                     <div className="flex items-center gap-2.5">
                       <span className="text-xl">{item.emoji}</span>
@@ -812,7 +832,11 @@ export function TrendsScreen({ isDarkMode, onBack }: TrendsScreenProps) {
                         </p>
                       </div>
                     </div>
-                    <span className="text-sm font-bold text-[#ffb757] tabular-nums">
+                    <span
+                      className={`text-sm font-bold tabular-nums ${
+                        isDarkMode ? 'text-[#3ea3df]' : 'text-[#1677b3]'
+                      }`}
+                    >
                       {item.count}
                     </span>
                   </div>
@@ -837,7 +861,7 @@ export function TrendsScreen({ isDarkMode, onBack }: TrendsScreenProps) {
                       stroke={gridColor}
                     />
                     <Tooltip content={<CustomChartTooltip isDarkMode={isDarkMode} />} />
-                    <Bar dataKey="Entries" fill="#ffb757" radius={[8, 8, 0, 0]} />
+                    <Bar dataKey="Entries" fill="#1677b3" radius={[8, 8, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -848,8 +872,12 @@ export function TrendsScreen({ isDarkMode, onBack }: TrendsScreenProps) {
         {/* Consistency & Pattern Insight */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className={`${cardClass} rounded-3xl p-5 shadow-sm flex items-center gap-4`}>
-            <div className="w-12 h-12 rounded-2xl bg-[#ffb757]/15 flex items-center justify-center flex-shrink-0">
-              <Award className="w-6 h-6 text-[#ffb757]" />
+            <div
+              className={`w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 ${
+                isDarkMode ? 'bg-[#74a43b]/20' : 'bg-[#eef6e5]'
+              }`}
+            >
+              <Award className={`w-6 h-6 ${isDarkMode ? 'text-[#8ec450]' : 'text-[#74a43b]'}`} />
             </div>
             <div>
               <p className={`text-xs font-medium ${mutedClass}`}>Check-in Consistency</p>
@@ -868,18 +896,24 @@ export function TrendsScreen({ isDarkMode, onBack }: TrendsScreenProps) {
           <div
             className={`rounded-3xl p-5 shadow-sm border ${
               isDarkMode
-                ? 'bg-gradient-to-br from-[#9dc4e8]/15 to-[#9dc4e8]/5 border-[#9dc4e8]/20'
-                : 'bg-gradient-to-br from-[#c5dff8]/60 to-[#d4e7f5]/45 border-[#b8d8f0]/40'
+                ? 'bg-gradient-to-br from-[#1677b3]/20 to-[#0d9488]/10 border-[#1677b3]/30'
+                : 'bg-gradient-to-br from-[#e6f2f8] to-[#eef6e5]/70 border-[#1677b3]/20'
             } flex items-start gap-3.5`}
           >
-            <div className="w-10 h-10 rounded-xl bg-[#5b8db8]/15 flex items-center justify-center flex-shrink-0">
-              <Sparkles className="w-5 h-5 text-[#5b8db8]" />
+            <div
+              className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${
+                isDarkMode ? 'bg-[#1677b3]/25' : 'bg-white'
+              }`}
+            >
+              <Sparkles
+                className={`w-5 h-5 ${isDarkMode ? 'text-[#3ea3df]' : 'text-[#1677b3]'}`}
+              />
             </div>
             <div>
               <h3 className={`text-sm font-semibold ${headingClass}`}>Pattern Insight</h3>
               <p
                 className={`text-xs leading-relaxed mt-1 ${
-                  isDarkMode ? 'text-[#ece5de]/80' : 'text-[#3c4b5c]'
+                  isDarkMode ? 'text-[#eaf2f6]/85' : 'text-[#133447]/80'
                 }`}
               >
                 {patternInsight}

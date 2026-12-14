@@ -1,17 +1,18 @@
 import type { MetadataRoute } from 'next';
+import { BRAND_CONFIG } from '@/config/brand';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: '/',
-    name: 'MindCheck',
-    short_name: 'MindCheck',
-    description: 'Daily mental wellness check-ins, mood tracking, and mindfulness games.',
+    name: BRAND_CONFIG.name,
+    short_name: BRAND_CONFIG.shortName,
+    description: BRAND_CONFIG.description,
     start_url: '/',
     scope: '/',
     display: 'standalone',
     orientation: 'portrait',
-    background_color: '#ece5de',
-    theme_color: '#1a1410',
+    background_color: BRAND_CONFIG.pwa.backgroundColor,
+    theme_color: BRAND_CONFIG.pwa.manifestThemeColor,
     lang: 'en',
     icons: [
       {

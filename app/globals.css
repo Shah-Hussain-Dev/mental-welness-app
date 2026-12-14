@@ -1,6 +1,26 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  --yh-bg: #eef6fa;
+  --yh-surface: #ffffff;
+  --yh-surface-alt: #e3f0f8;
+  --yh-border: #d0e3ee;
+  --yh-text: #0f2f42;
+  --yh-text-muted: #4b6b7d;
+  --yh-primary: #1677b3;
+  --yh-secondary: #74a43b;
+}
+
+.dark {
+  --yh-bg: #07141a;
+  --yh-surface: #11222b;
+  --yh-surface-alt: #18303c;
+  --yh-border: #203d4c;
+  --yh-text: #eaf4f8;
+  --yh-text-muted: #98b8c8;
+}
+
 @layer base {
   html,
   body {
@@ -9,6 +29,8 @@
     touch-action: pan-y;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    background-color: var(--yh-bg);
+    color: var(--yh-text);
   }
 
   * {
@@ -22,7 +44,7 @@
 }
 
 /* Custom range slider for Day Logs & Mood Intensities */
-input[type='range'].mindcheck-slider {
+input[type='range'].wellness-slider {
   -webkit-appearance: none;
   appearance: none;
   height: 8px;
@@ -30,29 +52,29 @@ input[type='range'].mindcheck-slider {
   outline: none;
 }
 
-input[type='range'].mindcheck-slider::-webkit-slider-thumb {
+input[type='range'].wellness-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #ffb757;
+  background: #1677b3;
   border: 3px solid #ffffff;
-  box-shadow: 0 2px 6px rgba(141, 101, 76, 0.35);
+  box-shadow: 0 2px 6px rgba(22, 119, 179, 0.35);
   cursor: pointer;
   transition: transform 0.15s ease;
 }
 
-input[type='range'].mindcheck-slider::-webkit-slider-thumb:active {
+input[type='range'].wellness-slider::-webkit-slider-thumb:active {
   transform: scale(1.15);
 }
 
-input[type='range'].mindcheck-slider::-moz-range-thumb {
+input[type='range'].wellness-slider::-moz-range-thumb {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #ffb757;
+  background: #1677b3;
   border: 3px solid #ffffff;
-  box-shadow: 0 2px 6px rgba(141, 101, 76, 0.35);
+  box-shadow: 0 2px 6px rgba(22, 119, 179, 0.35);
   cursor: pointer;
 }

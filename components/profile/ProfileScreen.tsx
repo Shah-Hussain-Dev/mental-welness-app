@@ -28,14 +28,16 @@ import {
   X,
 } from 'lucide-react';
 import { PWAInstallButton } from '@/components/pwa/PWAInstallButton';
+import { BrandLogo } from '@/components/shared/BrandLogo';
 import { HowItWorksModal } from '@/components/shared/HowItWorksModal';
 import { SupportResourcesModal } from '@/components/shared/SupportResourcesModal';
+import { BRAND_CONFIG, STORAGE_KEYS } from '@/config/brand';
 import { usePWAInstall } from '@/hooks/usePWAInstall';
 import { SCIENTIFIC_CITATIONS } from '@/lib/questionnaires';
 import {
   APP_VERSION,
   clearErrorLogs,
-  clearMindCheckData,
+  clearWellnessData,
   computeNextNotificationAt,
   downloadFile,
   exportUserData,
@@ -93,7 +95,7 @@ export function ProfileScreen({
     const refresh = () => {
       setPrefs(getPreferences());
       setUserId(getOrCreateUserId());
-      setCloudBackup(Boolean(readStorage<boolean>('mindcheck_cloud_backup_enabled', false)));
+      setCloudBackup(Boolean(readStorage<boolean>(STORAGE_KEYS.cloudBackupEnabled, false)));
       setErrorLogs(getErrorLogs());
     };
     refresh();
@@ -109,7 +111,9 @@ export function ProfileScreen({
     const updated: ReminderPreferences = {
       ...prefs,
       frequency,
-      nextNotificationAt: prefs.reminders ? computeNextNotificationAt({ ...prefs, frequency }) : null,
+      nextNotificationAt: prefs.reminders
+        ? computeNextNotificationAt({ ...prefs, frequency })
+        : null,
     };
     setPrefs(updated);
     savePreferences(updated);
@@ -141,7 +145,7 @@ export function ProfileScreen({
     if (typeof window === 'undefined' || !('Notification' in window)) {
       setNotifFeedback(
         isIOS
-          ? 'Install MindCheck to your Home Screen via Safari to enable reminders on iOS.'
+          ? `Install ${BRAND_CONFIG.shortName} to your Home Screen via Safari to enable reminders on iOS.`
           : 'Browser notifications are not supported in this environment.'
       );
       return;
@@ -177,8 +181,8 @@ export function ProfileScreen({
   const handleToggleCloudBackup = () => {
     const next = !cloudBackup;
     setCloudBackup(next);
-    writeStorage('mindcheck_cloud_backup_enabled', next);
-    writeStorage('mindcheck_sync_preference_asked', true);
+    writeStorage(STORAGE_KEYS.cloudBackupEnabled, next);
+    writeStorage(STORAGE_KEYS.syncPreferenceAsked, true);
     showNotice(next ? 'Backup preference enabled' : 'Local-only mode active');
   };
 
@@ -202,10 +206,13 @@ export function ProfileScreen({
     }
   };
 
-  const cardClass = isDarkMode ? 'bg-[#2a2218]' : 'bg-white/85';
-  const headingClass = isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]';
-  const mutedClass = isDarkMode ? 'text-[#ece5de]/65' : 'text-[#8d654c]/65';
-  const dividerClass = isDarkMode ? 'border-[#8d654c]/20' : 'border-[#ddc4af]/35';
+  const cardClass = isDarkMode
+    ? 'bg-[#13222a] border border-[#223a46]'
+    : 'bg-white border border-[#dce7ee]';
+  const headingClass = isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]';
+  const mutedClass = isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]';
+  const dividerClass = isDarkMode ? 'border-[#223a46]' : 'border-[#dce7ee]';
+  const iconAccentClass = isDarkMode ? 'text-[#3ea3df]' : 'text-[#1677b3]';
 
   const freqLabel =
     prefs.frequency === 'weekly'
@@ -221,17 +228,32 @@ export function ProfileScreen({
       : 'Evening (8 PM)';
 
   return (
-    <div className={`min-h-screen ${isDarkMode ? 'bg-[#1a1410]' : 'bg-[#ece5de]'} pb-28`}>
+    <div
+      className={`min-h-screen ${
+        isDarkMode
+          ? 'bg-gradient-to-b from-[#07141a] via-[#0b1b23] to-[#08151c]'
+          : 'bg-gradient-to-b from-[#dff0fa] via-[#eef6fa] to-[#f4faf6]'
+      } pb-28`}
+    >
       <div className="max-w-3xl mx-auto px-5 pt-6 pb-8 space-y-5">
         <div className="flex items-center justify-between gap-4">
-          <div>
-            <h1 className={`text-2xl font-bold ${headingClass}`}>Profile &amp; Settings</h1>
-            <p className={`text-xs ${mutedClass}`}>
-              Preferences, privacy controls, and support tools
-            </p>
+          <div className="space-y-1.5">
+            <BrandLogo isDarkMode={isDarkMode} size="sm" />
+            <div>
+              <h1 className={`text-2xl font-bold ${headingClass}`}>Profile &amp; Settings</h1>
+              <p className={`text-xs ${mutedClass}`}>
+                Preferences, privacy controls, and support tools
+              </p>
+            </div>
           </div>
           {statusMessage && (
-            <span className="text-xs font-semibold text-[#ffb757]">{statusMessage}</span>
+            <span
+              className={`text-xs font-semibold ${
+                isDarkMode ? 'text-[#3ea3df]' : 'text-[#1677b3]'
+              }`}
+            >
+              {statusMessage}
+            </span>
           )}
         </div>
 
@@ -240,18 +262,22 @@ export function ProfileScreen({
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className={`${cardClass} rounded-3xl p-5 shadow-sm space-y-3 border ${
-              isDarkMode ? 'border-[#ffb757]/25' : 'border-[#ffb757]/30'
-            }`}
+            className={`${cardClass} rounded-3xl p-5 shadow-sm space-y-3`}
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#ffb757]/15 flex items-center justify-center flex-shrink-0">
-                <Smartphone className="w-5 h-5 text-[#ffb757]" />
+              <div
+                className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${
+                  isDarkMode ? 'bg-[#1677b3]/20' : 'bg-[#e6f2f8]'
+                }`}
+              >
+                <Smartphone className={`w-5 h-5 ${iconAccentClass}`} />
               </div>
               <div>
-                <h2 className={`text-sm font-semibold ${headingClass}`}>Install MindCheck</h2>
+                <h2 className={`text-sm font-semibold ${headingClass}`}>
+                  Install {BRAND_CONFIG.name}
+                </h2>
                 <p className={`text-xs ${mutedClass}`}>
-                  Add MindCheck to your device for faster access and offline support.
+                  Add {BRAND_CONFIG.shortName} to your device for faster access and offline support.
                 </p>
               </div>
             </div>
@@ -270,11 +296,15 @@ export function ProfileScreen({
             className="w-full min-h-[48px] flex items-center justify-between gap-4 text-left"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#ffb757]/15 flex items-center justify-center">
+              <div
+                className={`w-10 h-10 rounded-xl flex items-center justify-center ${
+                  isDarkMode ? 'bg-[#1677b3]/20' : 'bg-[#e6f2f8]'
+                }`}
+              >
                 {isDarkMode ? (
-                  <Moon className="w-5 h-5 text-[#ffb757]" />
+                  <Moon className="w-5 h-5 text-[#3ea3df]" />
                 ) : (
-                  <Sun className="w-5 h-5 text-[#ffb757]" />
+                  <Sun className="w-5 h-5 text-[#1677b3]" />
                 )}
               </div>
               <div>
@@ -282,17 +312,17 @@ export function ProfileScreen({
                   {isDarkMode ? 'Dark Mode' : 'Light Mode'}
                 </div>
                 <div className={`text-xs ${mutedClass}`}>
-                  Switch between warm earth light and calm dark theme
+                  Switch between clean wellness light and calm dark theme
                 </div>
               </div>
             </div>
             <div
               className={`w-13 h-7 rounded-full p-1 transition-colors flex-shrink-0 ${
-                isDarkMode ? 'bg-[#ffb757]' : 'bg-[#8d654c]/25'
+                isDarkMode ? 'bg-[#1677b3]' : 'bg-[#dce7ee]'
               }`}
             >
               <div
-                className={`w-5 h-5 rounded-full bg-white transition-transform ${
+                className={`w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${
                   isDarkMode ? 'translate-x-6' : 'translate-x-0'
                 }`}
               />
@@ -314,7 +344,7 @@ export function ProfileScreen({
               className="w-full min-h-[52px] flex items-center justify-between gap-3 py-2 text-left"
             >
               <div className="flex items-center gap-3">
-                <Calendar className="w-5 h-5 text-[#ffb757]" />
+                <Calendar className={`w-5 h-5 ${iconAccentClass}`} />
                 <div>
                   <div className={`text-sm font-semibold ${headingClass}`}>Check-in Frequency</div>
                   <div className={`text-xs ${mutedClass}`}>{freqLabel}</div>
@@ -340,10 +370,10 @@ export function ProfileScreen({
                     onClick={() => updateFrequency(opt.id)}
                     className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center justify-between transition-all ${
                       prefs.frequency === opt.id
-                        ? 'bg-[#ffb757] text-white'
+                        ? 'bg-[#1677b3] text-white'
                         : isDarkMode
-                        ? 'bg-[#1a1410]/70 text-[#ece5de]'
-                        : 'bg-[#ece5de]/70 text-[#8d654c]'
+                        ? 'bg-[#1a2f39] text-[#eaf2f6]'
+                        : 'bg-[#eaf2f6] text-[#133447]'
                     }`}
                   >
                     <span>{opt.label}</span>
@@ -362,7 +392,7 @@ export function ProfileScreen({
               className="w-full min-h-[52px] flex items-center justify-between gap-3 py-2 text-left"
             >
               <div className="flex items-center gap-3">
-                <Clock className="w-5 h-5 text-[#ffb757]" />
+                <Clock className={`w-5 h-5 ${iconAccentClass}`} />
                 <div>
                   <div className={`text-sm font-semibold ${headingClass}`}>Preferred Time</div>
                   <div className={`text-xs ${mutedClass}`}>{timeLabel}</div>
@@ -388,10 +418,10 @@ export function ProfileScreen({
                     onClick={() => updateTimePreference(opt.id)}
                     className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center justify-between transition-all ${
                       prefs.timePreference === opt.id
-                        ? 'bg-[#ffb757] text-white'
+                        ? 'bg-[#1677b3] text-white'
                         : isDarkMode
-                        ? 'bg-[#1a1410]/70 text-[#ece5de]'
-                        : 'bg-[#ece5de]/70 text-[#8d654c]'
+                        ? 'bg-[#1a2f39] text-[#eaf2f6]'
+                        : 'bg-[#eaf2f6] text-[#133447]'
                     }`}
                   >
                     <span>{opt.label}</span>
@@ -410,7 +440,7 @@ export function ProfileScreen({
               className="w-full min-h-[52px] flex items-center justify-between gap-3 py-2 text-left"
             >
               <div className="flex items-center gap-3">
-                <Bell className="w-5 h-5 text-[#ffb757]" />
+                <Bell className={`w-5 h-5 ${iconAccentClass}`} />
                 <div>
                   <div className={`text-sm font-semibold ${headingClass}`}>Gentle Reminders</div>
                   <div className={`text-xs ${mutedClass}`}>
@@ -420,18 +450,24 @@ export function ProfileScreen({
               </div>
               <div
                 className={`w-13 h-7 rounded-full p-1 transition-colors flex-shrink-0 ${
-                  prefs.reminders ? 'bg-[#ffb757]' : 'bg-[#8d654c]/25'
+                  prefs.reminders ? 'bg-[#74a43b]' : isDarkMode ? 'bg-[#1a2f39]' : 'bg-[#dce7ee]'
                 }`}
               >
                 <div
-                  className={`w-5 h-5 rounded-full bg-white transition-transform ${
+                  className={`w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${
                     prefs.reminders ? 'translate-x-6' : 'translate-x-0'
                   }`}
                 />
               </div>
             </button>
             {notifFeedback && (
-              <p className="text-xs text-[#ffb757] pl-8 pb-1">{notifFeedback}</p>
+              <p
+                className={`text-xs pl-8 pb-1 ${
+                  isDarkMode ? 'text-[#3ea3df]' : 'text-[#1677b3]'
+                }`}
+              >
+                {notifFeedback}
+              </p>
             )}
           </div>
         </section>
@@ -443,13 +479,13 @@ export function ProfileScreen({
           </h2>
 
           <a
-            href="https://sites.google.com/view/transit-lab/transit-lab/mindcheck_privacy_policy"
+            href={BRAND_CONFIG.urls.privacyPolicy}
             target="_blank"
             rel="noopener noreferrer"
             className={`w-full min-h-[52px] flex items-center justify-between gap-3 py-2 border-b ${dividerClass}`}
           >
             <div className="flex items-center gap-3">
-              <Shield className="w-5 h-5 text-[#ffb757]" />
+              <Shield className={`w-5 h-5 ${iconAccentClass}`} />
               <div>
                 <div className={`text-sm font-semibold ${headingClass}`}>Privacy Policy</div>
                 <div className={`text-xs ${mutedClass}`}>Read how your data is protected</div>
@@ -465,7 +501,7 @@ export function ProfileScreen({
               className="w-full min-h-[52px] flex items-center justify-between gap-3 py-2 text-left"
             >
               <div className="flex items-center gap-3">
-                <User className="w-5 h-5 text-[#ffb757]" />
+                <User className={`w-5 h-5 ${iconAccentClass}`} />
                 <div>
                   <div className={`text-sm font-semibold ${headingClass}`}>Anonymous User ID</div>
                   <div className={`text-xs ${mutedClass}`}>View or copy your local identifier</div>
@@ -482,7 +518,7 @@ export function ProfileScreen({
               <div className="pb-3 pt-1 flex items-center justify-between gap-2">
                 <code
                   className={`flex-1 text-xs font-mono px-3 py-2 rounded-xl truncate ${
-                    isDarkMode ? 'bg-[#1a1410] text-[#ece5de]' : 'bg-[#ece5de] text-[#8d654c]'
+                    isDarkMode ? 'bg-[#0b161b] text-[#eaf2f6]' : 'bg-[#f4f8fa] text-[#133447]'
                   }`}
                 >
                   {userId}
@@ -490,7 +526,7 @@ export function ProfileScreen({
                 <button
                   type="button"
                   onClick={handleCopyUserId}
-                  className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#ffb757] text-white text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                  className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#1677b3] text-white text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap shrink-0"
                 >
                   {copiedId ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copiedId ? 'Copied' : 'Copy'}</span>
@@ -505,7 +541,7 @@ export function ProfileScreen({
             className={`w-full min-h-[52px] flex items-center justify-between gap-3 py-2 border-b ${dividerClass} text-left`}
           >
             <div className="flex items-center gap-3">
-              <Cloud className="w-5 h-5 text-[#ffb757]" />
+              <Cloud className={`w-5 h-5 ${iconAccentClass}`} />
               <div>
                 <div className={`text-sm font-semibold ${headingClass}`}>Backup Preference</div>
                 <div className={`text-xs ${mutedClass}`}>
@@ -515,11 +551,11 @@ export function ProfileScreen({
             </div>
             <div
               className={`w-13 h-7 rounded-full p-1 transition-colors flex-shrink-0 ${
-                cloudBackup ? 'bg-[#ffb757]' : 'bg-[#8d654c]/25'
+                cloudBackup ? 'bg-[#74a43b]' : isDarkMode ? 'bg-[#1a2f39]' : 'bg-[#dce7ee]'
               }`}
             >
               <div
-                className={`w-5 h-5 rounded-full bg-white transition-transform ${
+                className={`w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${
                   cloudBackup ? 'translate-x-6' : 'translate-x-0'
                 }`}
               />
@@ -532,7 +568,7 @@ export function ProfileScreen({
             className={`w-full min-h-[52px] flex items-center justify-between gap-3 py-2 border-b ${dividerClass} text-left`}
           >
             <div className="flex items-center gap-3">
-              <Download className="w-5 h-5 text-[#ffb757]" />
+              <Download className={`w-5 h-5 ${iconAccentClass}`} />
               <div>
                 <div className={`text-sm font-semibold ${headingClass}`}>Export My Data</div>
                 <div className={`text-xs ${mutedClass}`}>Download as JSON, CSV, or TXT</div>
@@ -571,10 +607,12 @@ export function ProfileScreen({
             className={`w-full min-h-[52px] flex items-center justify-between gap-3 py-2 border-b ${dividerClass} text-left`}
           >
             <div className="flex items-center gap-3">
-              <Heart className="w-5 h-5 text-[#ffb757]" />
+              <Heart className="w-5 h-5 text-[#74a43b]" />
               <div>
                 <div className={`text-sm font-semibold ${headingClass}`}>Support Resources</div>
-                <div className={`text-xs ${mutedClass}`}>988 Lifeline, Crisis Text Line &amp; care</div>
+                <div className={`text-xs ${mutedClass}`}>
+                  Clinical guidance, 24/7 helplines &amp; care
+                </div>
               </div>
             </div>
             <ChevronRight className={`w-4 h-4 ${mutedClass}`} />
@@ -586,7 +624,7 @@ export function ProfileScreen({
             className={`w-full min-h-[52px] flex items-center justify-between gap-3 py-2 border-b ${dividerClass} text-left`}
           >
             <div className="flex items-center gap-3">
-              <HelpCircle className="w-5 h-5 text-[#ffb757]" />
+              <HelpCircle className={`w-5 h-5 ${iconAccentClass}`} />
               <div>
                 <div className={`text-sm font-semibold ${headingClass}`}>How It Works</div>
                 <div className={`text-xs ${mutedClass}`}>Overview of tools &amp; reflection guide</div>
@@ -601,7 +639,7 @@ export function ProfileScreen({
             className={`w-full min-h-[52px] flex items-center justify-between gap-3 py-2 border-b ${dividerClass} text-left`}
           >
             <div className="flex items-center gap-3">
-              <BookOpen className="w-5 h-5 text-[#ffb757]" />
+              <BookOpen className={`w-5 h-5 ${iconAccentClass}`} />
               <div>
                 <div className={`text-sm font-semibold ${headingClass}`}>Scientific Citations</div>
                 <div className={`text-xs ${mutedClass}`}>Validated questionnaires &amp; tasks</div>
@@ -619,7 +657,7 @@ export function ProfileScreen({
             className="w-full min-h-[52px] flex items-center justify-between gap-3 py-2 text-left"
           >
             <div className="flex items-center gap-3">
-              <FileText className="w-5 h-5 text-[#ffb757]" />
+              <FileText className={`w-5 h-5 ${iconAccentClass}`} />
               <div>
                 <div className={`text-sm font-semibold ${headingClass}`}>Error Logs</div>
                 <div className={`text-xs ${mutedClass}`}>
@@ -638,10 +676,10 @@ export function ProfileScreen({
           <button
             type="button"
             onClick={() => setShowLogoutConfirm(true)}
-            className={`w-full min-h-[52px] rounded-2xl p-4 font-semibold text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.98] ${
+            className={`w-full min-h-[52px] rounded-2xl border p-4 font-semibold text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.98] ${
               isDarkMode
-                ? 'bg-[#2a2218] text-red-400 hover:bg-[#33291d]'
-                : 'bg-white/85 text-red-600 hover:bg-white'
+                ? 'bg-[#13222a] border-[#223a46] text-red-400 hover:bg-[#1a2f39]'
+                : 'bg-white border-[#dce7ee] text-red-600 hover:bg-red-50/40'
             } shadow-sm`}
           >
             <LogOut className="w-4 h-4" />
@@ -654,7 +692,7 @@ export function ProfileScreen({
               onClick={handleVersionTap}
               className={`text-xs font-medium py-2 px-4 ${mutedClass}`}
             >
-              MindCheck v{APP_VERSION} {devUnlocked ? '(dev)' : ''}
+              {BRAND_CONFIG.copy.footerLabel} v{APP_VERSION} {devUnlocked ? '(dev)' : ''}
             </button>
           </div>
         </div>
@@ -667,8 +705,8 @@ export function ProfileScreen({
           onClick={() => setShowExportModal(false)}
         >
           <div
-            className={`w-full max-w-sm rounded-3xl p-6 shadow-2xl space-y-4 ${
-              isDarkMode ? 'bg-[#2a2218]' : 'bg-white'
+            className={`w-full max-w-sm rounded-3xl border p-6 shadow-2xl space-y-4 ${
+              isDarkMode ? 'bg-[#13222a] border-[#223a46]' : 'bg-white border-[#dce7ee]'
             }`}
             onClick={(e) => e.stopPropagation()}
           >
@@ -677,7 +715,7 @@ export function ProfileScreen({
               <button
                 type="button"
                 onClick={() => setShowExportModal(false)}
-                className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-[#8d654c]/10"
+                className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-[#1677b3]/10"
               >
                 <X className={`w-5 h-5 ${headingClass}`} />
               </button>
@@ -700,15 +738,17 @@ export function ProfileScreen({
                     setShowExportModal(false);
                     showNotice(`Exported ${opt.format.toUpperCase()}`);
                   }}
-                  className={`w-full min-h-[54px] p-3.5 rounded-2xl text-left flex items-center justify-between transition-all ${
-                    isDarkMode ? 'bg-[#1a1410]/70 hover:bg-[#1a1410]' : 'bg-[#ece5de]/70 hover:bg-[#ece5de]'
+                  className={`w-full min-h-[54px] p-3.5 rounded-2xl border text-left flex items-center justify-between transition-all ${
+                    isDarkMode
+                      ? 'bg-[#1a2f39] border-[#223a46] hover:bg-[#223a46]'
+                      : 'bg-[#f4f8fa] border-[#dce7ee] hover:bg-[#e6f2f8]'
                   }`}
                 >
                   <div>
                     <div className={`text-sm font-semibold ${headingClass}`}>{opt.label}</div>
                     <div className={`text-xs ${mutedClass}`}>{opt.desc}</div>
                   </div>
-                  <Download className="w-4 h-4 text-[#ffb757]" />
+                  <Download className={`w-4 h-4 ${iconAccentClass}`} />
                 </button>
               ))}
             </div>
@@ -723,8 +763,8 @@ export function ProfileScreen({
           onClick={() => setShowClearModal(false)}
         >
           <div
-            className={`w-full max-w-sm rounded-3xl p-6 shadow-2xl space-y-4 ${
-              isDarkMode ? 'bg-[#2a2218]' : 'bg-white'
+            className={`w-full max-w-sm rounded-3xl border p-6 shadow-2xl space-y-4 ${
+              isDarkMode ? 'bg-[#13222a] border-[#223a46]' : 'bg-white border-[#dce7ee]'
             }`}
             onClick={(e) => e.stopPropagation()}
           >
@@ -740,18 +780,18 @@ export function ProfileScreen({
               <button
                 type="button"
                 onClick={() => {
-                  clearMindCheckData('records');
+                  clearWellnessData('records');
                   setShowClearModal(false);
                   showNotice('Records cleared');
                 }}
-                className="w-full min-h-[48px] px-4 py-3 rounded-2xl bg-amber-500 text-white text-sm font-semibold active:scale-[0.98] transition-transform"
+                className="w-full min-h-[48px] px-4 py-3 rounded-2xl bg-[#1677b3] text-white text-sm font-semibold active:scale-[0.98] transition-transform"
               >
                 Clear Records Only (Keep Settings)
               </button>
               <button
                 type="button"
                 onClick={() => {
-                  clearMindCheckData('all');
+                  clearWellnessData('all');
                   setShowClearModal(false);
                   onLogout();
                 }}
@@ -778,21 +818,21 @@ export function ProfileScreen({
           onClick={() => setShowCitationsModal(false)}
         >
           <div
-            className={`w-full max-w-lg max-h-[88vh] overflow-y-auto rounded-3xl shadow-2xl ${
-              isDarkMode ? 'bg-[#1a1410]' : 'bg-[#ece5de]'
+            className={`w-full max-w-lg max-h-[88vh] overflow-y-auto rounded-3xl border shadow-2xl ${
+              isDarkMode ? 'bg-[#0b161b] border-[#223a46]' : 'bg-[#f4f8fa] border-[#dce7ee]'
             }`}
             onClick={(e) => e.stopPropagation()}
           >
             <div
               className={`sticky top-0 z-10 flex items-center justify-between px-6 py-4 ${
-                isDarkMode ? 'bg-[#1a1410]/95' : 'bg-[#ece5de]/95'
+                isDarkMode ? 'bg-[#0b161b]/95' : 'bg-[#f4f8fa]/95'
               } backdrop-blur-md`}
             >
               <h3 className={`text-lg font-bold ${headingClass}`}>Scientific Citations</h3>
               <button
                 type="button"
                 onClick={() => setShowCitationsModal(false)}
-                className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-[#8d654c]/10"
+                className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-[#1677b3]/10"
               >
                 <X className={`w-5 h-5 ${headingClass}`} />
               </button>
@@ -815,7 +855,7 @@ export function ProfileScreen({
                         href={c.doi}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#ffb757] hover:underline pt-0.5"
+                        className={`inline-flex items-center gap-1 text-xs font-semibold hover:underline pt-0.5 ${iconAccentClass}`}
                       >
                         <span>View DOI</span>
                         <ExternalLink className="w-3 h-3" />
@@ -841,7 +881,7 @@ export function ProfileScreen({
                         href={c.doi}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#ffb757] hover:underline pt-0.5"
+                        className={`inline-flex items-center gap-1 text-xs font-semibold hover:underline pt-0.5 ${iconAccentClass}`}
                       >
                         <span>View DOI</span>
                         <ExternalLink className="w-3 h-3" />
@@ -862,8 +902,8 @@ export function ProfileScreen({
           onClick={() => setShowErrorLogsModal(false)}
         >
           <div
-            className={`w-full max-w-md max-h-[85vh] overflow-y-auto rounded-3xl p-6 shadow-2xl space-y-4 ${
-              isDarkMode ? 'bg-[#2a2218]' : 'bg-white'
+            className={`w-full max-w-md max-h-[85vh] overflow-y-auto rounded-3xl border p-6 shadow-2xl space-y-4 ${
+              isDarkMode ? 'bg-[#13222a] border-[#223a46]' : 'bg-white border-[#dce7ee]'
             }`}
             onClick={(e) => e.stopPropagation()}
           >
@@ -872,7 +912,7 @@ export function ProfileScreen({
               <button
                 type="button"
                 onClick={() => setShowErrorLogsModal(false)}
-                className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-[#8d654c]/10"
+                className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-[#1677b3]/10"
               >
                 <X className={`w-5 h-5 ${headingClass}`} />
               </button>
@@ -887,12 +927,14 @@ export function ProfileScreen({
                 {errorLogs.map((log) => (
                   <div
                     key={log.id}
-                    className={`rounded-2xl p-3 text-xs space-y-1 ${
-                      isDarkMode ? 'bg-[#1a1410]' : 'bg-[#ece5de]/70'
+                    className={`rounded-2xl border p-3 text-xs space-y-1 ${
+                      isDarkMode
+                        ? 'bg-[#0b161b] border-[#223a46]'
+                        : 'bg-[#f4f8fa] border-[#dce7ee]'
                     }`}
                   >
                     <div className="flex items-center justify-between font-semibold">
-                      <span className="uppercase text-[#ffb757]">{log.type}</span>
+                      <span className={`uppercase ${iconAccentClass}`}>{log.type}</span>
                       <span className={mutedClass}>
                         {new Date(log.timestamp).toLocaleString()}
                       </span>
@@ -918,11 +960,11 @@ export function ProfileScreen({
                     .join('\n\n');
                   downloadFile(
                     text,
-                    `mindcheck-error-logs-${new Date().toISOString().split('T')[0]}.txt`,
+                    `${BRAND_CONFIG.exportPrefix}-error-logs-${new Date().toISOString().split('T')[0]}.txt`,
                     'text/plain'
                   );
                 }}
-                className="flex-1 min-h-[44px] py-2.5 rounded-2xl bg-[#ffb757] text-white text-xs font-semibold disabled:opacity-40"
+                className="flex-1 min-h-[44px] py-2.5 rounded-2xl bg-[#1677b3] text-white text-xs font-semibold disabled:opacity-40"
               >
                 Download Logs
               </button>
@@ -934,7 +976,7 @@ export function ProfileScreen({
                   setErrorLogs([]);
                 }}
                 className={`flex-1 min-h-[44px] py-2.5 rounded-2xl text-xs font-semibold disabled:opacity-40 ${
-                  isDarkMode ? 'bg-[#1a1410] text-[#ece5de]' : 'bg-[#ece5de] text-[#8d654c]'
+                  isDarkMode ? 'bg-[#1a2f39] text-[#eaf2f6]' : 'bg-[#eaf2f6] text-[#133447]'
                 }`}
               >
                 Clear All
@@ -951,8 +993,8 @@ export function ProfileScreen({
           onClick={() => setShowLogoutConfirm(false)}
         >
           <div
-            className={`w-full max-w-sm rounded-3xl p-6 shadow-2xl space-y-4 ${
-              isDarkMode ? 'bg-[#2a2218]' : 'bg-white'
+            className={`w-full max-w-sm rounded-3xl border p-6 shadow-2xl space-y-4 ${
+              isDarkMode ? 'bg-[#13222a] border-[#223a46]' : 'bg-white border-[#dce7ee]'
             }`}
             onClick={(e) => e.stopPropagation()}
           >
@@ -966,7 +1008,7 @@ export function ProfileScreen({
                 type="button"
                 onClick={() => setShowLogoutConfirm(false)}
                 className={`flex-1 min-h-[44px] py-2.5 rounded-2xl text-sm font-semibold ${
-                  isDarkMode ? 'bg-[#1a1410] text-[#ece5de]' : 'bg-[#ece5de] text-[#8d654c]'
+                  isDarkMode ? 'bg-[#1a2f39] text-[#eaf2f6]' : 'bg-[#eaf2f6] text-[#133447]'
                 }`}
               >
                 Cancel

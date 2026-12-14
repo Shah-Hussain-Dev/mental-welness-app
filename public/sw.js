@@ -1,7 +1,7 @@
-const CACHE_NAME = 'mindcheck-pwa-v1';
-const APP_SHELL = [
-  '/',
+const CACHE_NAME = 'yolohealth-wellness-pwa-v2';
+const STATIC_ASSETS = [
   '/manifest.webmanifest',
+  '/images/yolohealth-logo.png',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/icons/apple-touch-icon.png',
@@ -12,7 +12,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
+      .then((cache) => cache.addAll(STATIC_ASSETS))
       .then(() => self.skipWaiting())
       .catch(() => self.skipWaiting())
   );
@@ -36,12 +36,15 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (request.mode === 'navigate') {
+  // Always network-first for HTML navigation & Next.js chunks/CSS so JS & CSS versions never mismatch
+  if (request.mode === 'navigate' || url.pathname.startsWith('/_next/')) {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          if (response && response.status === 200 && request.mode === 'navigate') {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          }
           return response;
         })
         .catch(() => caches.match(request).then((cached) => cached || caches.match('/')))
@@ -49,6 +52,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Stale-while-revalidate only for images, icons, and manifest
   event.respondWith(
     caches.match(request).then((cached) => {
       const fetchPromise = fetch(request)

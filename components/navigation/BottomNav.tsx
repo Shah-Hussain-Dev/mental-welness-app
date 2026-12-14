@@ -23,11 +23,11 @@ export function BottomNav({ currentTab, onTabChange, isDarkMode }: BottomNavProp
       aria-label="Primary navigation"
       className={`fixed bottom-0 left-0 right-0 z-40 ${
         isDarkMode
-          ? 'bg-[#2a2218]/95 border-[#ffb757]/15'
-          : 'bg-white/95 border-[#ddc4af]/30'
-      } backdrop-blur-md border-t`}
+          ? 'bg-[#0c1b22]/95 border-[#1e3947]'
+          : 'bg-white/95 border-[#d0e3ee]'
+      } backdrop-blur-md border-t shadow-[0_-6px_24px_rgba(22,119,179,0.08)]`}
     >
-      <div className="max-w-3xl mx-auto grid grid-cols-4 items-center px-2 py-1.5">
+      <div className="max-w-3xl mx-auto grid grid-cols-4 items-center px-3 py-1.5">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const isActive = currentTab === item.id;
@@ -37,25 +37,28 @@ export function BottomNav({ currentTab, onTabChange, isDarkMode }: BottomNavProp
               type="button"
               onClick={() => onTabChange(item.id)}
               aria-current={isActive ? 'page' : undefined}
-              className="min-h-[48px] flex flex-col items-center justify-center gap-1 py-1.5 px-2 transition-all active:scale-95 whitespace-nowrap"
+              className="min-h-[52px] flex flex-col items-center justify-center gap-1 py-1 px-2 transition-all active:scale-95 whitespace-nowrap"
             >
-              <Icon
-                className={`w-5 h-5 transition-colors ${
+              <div
+                className={`px-4 py-1.5 rounded-full transition-all ${
                   isActive
-                    ? 'text-[#ffb757]'
+                    ? 'bg-gradient-to-r from-[#1677b3] to-[#138bb0] text-white shadow-sm shadow-[#1677b3]/25'
                     : isDarkMode
-                    ? 'text-[#ece5de]/45'
-                    : 'text-[#8d654c]/45'
+                    ? 'bg-transparent text-[#98b8c8]/75'
+                    : 'bg-transparent text-[#4b6b7d]/80'
                 }`}
-                strokeWidth={isActive ? 2.5 : 2}
-              />
+              >
+                <Icon className="w-5 h-5" strokeWidth={isActive ? 2.4 : 2} />
+              </div>
               <span
-                className={`text-[11px] font-medium transition-colors ${
+                className={`text-[11px] transition-colors ${
                   isActive
-                    ? 'text-[#ffb757]'
+                    ? isDarkMode
+                      ? 'font-bold text-[#3ea3df]'
+                      : 'font-bold text-[#1677b3]'
                     : isDarkMode
-                    ? 'text-[#ece5de]/50'
-                    : 'text-[#8d654c]/50'
+                    ? 'font-medium text-[#98b8c8]/75'
+                    : 'font-medium text-[#4b6b7d]'
                 }`}
               >
                 {item.label}

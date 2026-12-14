@@ -1,6 +1,6 @@
 {
-  "name": "MindCheck",
-  "description": "Daily mental wellness check-ins, mood tracking, cognitive games, and private journaling.",
+  "name": "YoloHealth Wellness",
+  "description": "Daily mental wellness check-ins, mood tracking, cognitive focus games, and private reflection by YoloHealth.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

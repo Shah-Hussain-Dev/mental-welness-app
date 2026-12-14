@@ -8,7 +8,7 @@ import {
   Calendar,
   ChevronRight,
   Clock,
-  Heart,
+  HeartPulse,
   Lock,
   Sparkles,
   Star,
@@ -23,6 +23,7 @@ import { SpatialSpanGame } from '@/components/games/SpatialSpanGame';
 import { JournalEditor } from '@/components/journal/JournalEditor';
 import { ResearchConsentModal } from '@/components/shared/ResearchConsentModal';
 import { SupportResourcesModal } from '@/components/shared/SupportResourcesModal';
+import { BRAND_CONFIG, STORAGE_KEYS } from '@/config/brand';
 import {
   GAD7_QUESTIONS,
   PHQ9_FUNCTIONAL_QUESTION,
@@ -98,6 +99,7 @@ export function CheckInFlow({
   useEffect(() => {
     onStageChange?.(stage);
   }, [stage, onStageChange]);
+
   const [queue, setQueue] = useState<QuestionnaireType[]>([]);
   const [queueIdx, setQueueIdx] = useState(0);
   const [questionIdx, setQuestionIdx] = useState(0);
@@ -130,12 +132,12 @@ export function CheckInFlow({
     const checkLock = (type: QuestionnaireType) => {
       const key =
         type === 'phq9'
-          ? 'mindcheck_last_phq9'
+          ? STORAGE_KEYS.lastPhq9
           : type === 'pss'
-          ? 'mindcheck_last_pss'
+          ? STORAGE_KEYS.lastPss
           : type === 'rses'
-          ? 'mindcheck_last_rses'
-          : 'mindcheck_last_gad7';
+          ? STORAGE_KEYS.lastRses
+          : STORAGE_KEYS.lastGad7;
       const ts = readStorage<string | null>(key, null);
       if (!ts) return { locked: false, daysLeft: 0 };
       const diffDays = (getNowMs() - new Date(ts).getTime()) / (1000 * 60 * 60 * 24);
@@ -220,14 +222,14 @@ export function CheckInFlow({
     });
     const key =
       scale === 'phq9'
-        ? 'mindcheck_last_phq9'
+        ? STORAGE_KEYS.lastPhq9
         : scale === 'pss'
-        ? 'mindcheck_last_pss'
+        ? STORAGE_KEYS.lastPss
         : scale === 'rses'
-        ? 'mindcheck_last_rses'
-        : 'mindcheck_last_gad7';
+        ? STORAGE_KEYS.lastRses
+        : STORAGE_KEYS.lastGad7;
     writeStorage(key, nowIso);
-    writeStorage('mindcheck_last_assessment', nowIso);
+    writeStorage(STORAGE_KEYS.lastAssessment, nowIso);
   };
 
   const getScoreForScale = (scale: QuestionnaireType): number => {
@@ -350,7 +352,7 @@ export function CheckInFlow({
       userId: getOrCreateUserId(),
     });
     setStage('complete');
-    if (isFirstCheckIn && !readStorage('mindcheck_sync_preference_asked', false)) {
+    if (isFirstCheckIn && !readStorage(STORAGE_KEYS.syncPreferenceAsked, false)) {
       setTimeout(() => setShowConsentModal(true), 1200);
     }
   };
@@ -364,9 +366,12 @@ export function CheckInFlow({
           ? 'Completed recently - take a break'
           : 'Focus on recent mood patterns',
         meta: '10 questions + 1 game',
-        icon: Heart,
-        accentBg: 'bg-[#ffb757]/15',
-        accentText: 'text-[#ffb757]',
+        icon: HeartPulse,
+        cardSurface: isDarkMode
+          ? 'bg-gradient-to-br from-[#1677b3]/20 via-[#11222b] to-[#11222b] border-[#1677b3]/35 hover:border-[#3ea3df]/60'
+          : 'bg-gradient-to-br from-[#e7f4fc] via-white to-white border-[#c8e3f4] hover:border-[#1677b3]/50',
+        accentBg: 'bg-gradient-to-br from-[#1677b3] to-[#116094] shadow-sm shadow-[#1677b3]/25',
+        accentText: 'text-white',
       },
       {
         id: 'pss' as const,
@@ -376,8 +381,11 @@ export function CheckInFlow({
           : 'How stressed have you felt lately?',
         meta: '10 questions + 1 game',
         icon: Zap,
-        accentBg: isDarkMode ? 'bg-[#8d654c]/25' : 'bg-[#8d654c]/10',
-        accentText: isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]',
+        cardSurface: isDarkMode
+          ? 'bg-gradient-to-br from-[#74a43b]/20 via-[#11222b] to-[#11222b] border-[#74a43b]/35 hover:border-[#8ec450]/60'
+          : 'bg-gradient-to-br from-[#eef7e5] via-white to-white border-[#cde4b4] hover:border-[#74a43b]/55',
+        accentBg: 'bg-gradient-to-br from-[#74a43b] to-[#578323] shadow-sm shadow-[#74a43b]/25',
+        accentText: 'text-white',
       },
       {
         id: 'rses' as const,
@@ -387,8 +395,11 @@ export function CheckInFlow({
           : 'How do you feel about yourself?',
         meta: '10 questions + 1 game',
         icon: Star,
-        accentBg: isDarkMode ? 'bg-[#8d654c]/25' : 'bg-[#8d654c]/10',
-        accentText: isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]',
+        cardSurface: isDarkMode
+          ? 'bg-gradient-to-br from-[#0d9488]/20 via-[#11222b] to-[#11222b] border-[#0d9488]/35 hover:border-teal-400/60'
+          : 'bg-gradient-to-br from-[#e5f7f5] via-white to-white border-[#bfeae4] hover:border-[#0d9488]/50',
+        accentBg: 'bg-gradient-to-br from-[#0d9488] to-[#0a766c] shadow-sm shadow-[#0d9488]/25',
+        accentText: 'text-white',
       },
       {
         id: 'gad7' as const,
@@ -398,20 +409,31 @@ export function CheckInFlow({
           : 'How anxious have you felt lately?',
         meta: '7 questions + 1 game',
         icon: Brain,
-        accentBg: isDarkMode ? 'bg-[#8d654c]/25' : 'bg-[#8d654c]/10',
-        accentText: isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]',
+        cardSurface: isDarkMode
+          ? 'bg-gradient-to-br from-[#4f7cac]/25 via-[#11222b] to-[#11222b] border-[#4f7cac]/35 hover:border-sky-400/60'
+          : 'bg-gradient-to-br from-[#ebf2fb] via-white to-white border-[#c9dbf0] hover:border-[#4f7cac]/55',
+        accentBg: 'bg-gradient-to-br from-[#4f7cac] to-[#365f8a] shadow-sm shadow-[#4f7cac]/25',
+        accentText: 'text-white',
       },
     ];
 
     return (
-      <div className={`min-h-screen ${isDarkMode ? 'bg-[#1a1410]' : 'bg-[#ece5de]'} pb-28`}>
+      <div
+        className={`min-h-screen ${
+          isDarkMode
+            ? 'bg-gradient-to-b from-[#07141a] via-[#0b1b23] to-[#08151c]'
+            : 'bg-gradient-to-b from-[#dff0fa] via-[#eef6fa] to-[#f4faf6]'
+        } pb-28`}
+      >
         <div className="max-w-2xl mx-auto p-6 space-y-5">
           <button
             type="button"
             onClick={onCancel}
             aria-label="Go back"
-            className={`w-11 h-11 rounded-full flex items-center justify-center active:scale-95 transition-transform ${
-              isDarkMode ? 'bg-[#2a2218] text-[#ece5de]' : 'bg-white/75 text-[#8d654c]'
+            className={`w-11 h-11 rounded-full border flex items-center justify-center active:scale-95 transition-transform shadow-sm ${
+              isDarkMode
+                ? 'bg-[#11222b] border-[#203d4c] text-[#eaf4f8]'
+                : 'bg-white border-[#d0e3ee] text-[#0f2f42]'
             }`}
           >
             <ArrowLeft className="w-5 h-5" />
@@ -419,13 +441,13 @@ export function CheckInFlow({
 
           <div className="text-center space-y-1.5">
             <h1
-              className={`text-3xl font-semibold ${
-                isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+              className={`text-3xl font-bold tracking-tight ${
+                isDarkMode ? 'text-[#eaf4f8]' : 'text-[#0f2f42]'
               }`}
             >
               Choose Your Check-in
             </h1>
-            <p className={isDarkMode ? 'text-[#ece5de]/70' : 'text-[#8d654c]/70'}>
+            <p className={isDarkMode ? 'text-[#98b8c8]' : 'text-[#4b6b7d]'}>
               What would you like to reflect on today?
             </p>
           </div>
@@ -433,11 +455,11 @@ export function CheckInFlow({
           <button
             type="button"
             onClick={() => handleSelectMode('full')}
-            className="w-full bg-gradient-to-br from-[#ffb757] to-[#ffb757]/85 rounded-3xl p-6 text-left shadow-lg active:scale-[0.98] transition-transform relative overflow-hidden"
+            className="w-full bg-gradient-to-br from-[#1677b3] via-[#1387bc] to-[#0e9aa7] rounded-3xl p-6 text-left shadow-lg shadow-[#1677b3]/25 active:scale-[0.98] transition-transform relative overflow-hidden"
           >
             <div className="flex items-start justify-between gap-3 mb-3">
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-white/25 rounded-2xl flex items-center justify-center flex-shrink-0">
+                <div className="w-12 h-12 bg-white/20 border border-white/25 rounded-2xl flex items-center justify-center flex-shrink-0">
                   {lockState.full.locked ? (
                     <Lock className="w-6 h-6 text-white" />
                   ) : (
@@ -445,19 +467,19 @@ export function CheckInFlow({
                   )}
                 </div>
                 <div>
-                  <h3 className="text-xl font-semibold text-white">Full Check-in</h3>
-                  <p className="text-white/85 text-sm mt-0.5">
+                  <h3 className="text-xl font-bold text-white">Full Wellness Check-in</h3>
+                  <p className="text-white/90 text-sm mt-0.5">
                     {lockState.full.locked
                       ? 'All scales completed recently'
                       : 'Mood, stress, anxiety & self-esteem'}
                   </p>
                 </div>
               </div>
-              <span className="px-3 py-1 bg-white/20 rounded-full text-xs font-semibold text-white whitespace-nowrap shrink-0">
+              <span className="px-3 py-1 bg-[#74a43b] rounded-full text-xs font-semibold text-white whitespace-nowrap shrink-0 shadow-sm">
                 {lockState.full.locked ? `${lockState.full.daysLeft}d left` : 'Recommended'}
               </span>
             </div>
-            <p className="text-white/80 text-sm">⏱️ ~15 minutes · 37 questions + 4 games</p>
+            <p className="text-white/90 text-sm">~15 minutes · 37 questions + 4 games</p>
           </button>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -469,18 +491,14 @@ export function CheckInFlow({
                   key={card.id}
                   type="button"
                   onClick={() => handleSelectMode(card.id)}
-                  className={`w-full rounded-3xl p-5 text-left shadow-sm active:scale-[0.98] transition-all relative ${
-                    isDarkMode
-                      ? 'bg-[#2a2218] hover:bg-[#33291d]'
-                      : 'bg-white/85 hover:bg-white'
-                  }`}
+                  className={`w-full rounded-3xl p-5 text-left border ${card.cardSurface} shadow-[0_6px_18px_-8px_rgba(22,119,179,0.14)] active:scale-[0.98] transition-all relative`}
                 >
                   <div className="flex items-start gap-3.5 mb-3">
                     <div
                       className={`w-11 h-11 ${card.accentBg} rounded-2xl flex items-center justify-center flex-shrink-0`}
                     >
                       {lock.locked ? (
-                        <Lock className="w-5 h-5 text-[#ffb757]" />
+                        <Lock className="w-5 h-5 text-white" />
                       ) : (
                         <Icon className={`w-5 h-5 ${card.accentText}`} />
                       )}
@@ -488,21 +506,21 @@ export function CheckInFlow({
                     <div className="flex-1 min-w-0">
                       <h3
                         className={`text-lg font-semibold ${
-                          isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+                          isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
                         }`}
                       >
                         {card.title}
                       </h3>
                       <p
                         className={`text-xs mt-0.5 ${
-                          isDarkMode ? 'text-[#ece5de]/60' : 'text-[#8d654c]/60'
+                          isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'
                         }`}
                       >
                         {card.desc}
                       </p>
                     </div>
                     {lock.locked && (
-                      <span className="text-xs font-semibold text-[#5b8db8] flex items-center gap-1 whitespace-nowrap">
+                      <span className="text-xs font-semibold text-[#1677b3] flex items-center gap-1 whitespace-nowrap">
                         <Clock className="w-3.5 h-3.5" />
                         {lock.daysLeft}d left
                       </span>
@@ -510,10 +528,10 @@ export function CheckInFlow({
                   </div>
                   <p
                     className={`text-xs ${
-                      isDarkMode ? 'text-[#ece5de]/55' : 'text-[#8d654c]/55'
+                      isDarkMode ? 'text-[#9eb7c4]/85' : 'text-[#567282]'
                     }`}
                   >
-                    ⏱️ ~5 minutes · {card.meta}
+                    ~5 minutes · {card.meta}
                   </p>
                 </button>
               );
@@ -522,10 +540,10 @@ export function CheckInFlow({
 
           <p
             className={`text-center text-xs pt-2 ${
-              isDarkMode ? 'text-[#ece5de]/50' : 'text-[#8d654c]/55'
+              isDarkMode ? 'text-[#9eb7c4]/80' : 'text-[#567282]'
             }`}
           >
-            All check-ins are private and saved only on your device
+            {BRAND_CONFIG.copy.checkInPrivacyNote}
           </p>
         </div>
 
@@ -535,8 +553,10 @@ export function CheckInFlow({
             onClick={() => setShowCooldownModal(null)}
           >
             <div
-              className={`w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl relative ${
-                isDarkMode ? 'bg-[#2a2218]' : 'bg-white'
+              className={`w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border relative ${
+                isDarkMode
+                  ? 'bg-[#13222a] border-[#223a46]'
+                  : 'bg-white border-[#dce7ee]'
               }`}
               onClick={(e) => e.stopPropagation()}
             >
@@ -544,26 +564,26 @@ export function CheckInFlow({
                 type="button"
                 onClick={() => setShowCooldownModal(null)}
                 aria-label="Close"
-                className="absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center hover:bg-[#8d654c]/10"
+                className="absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center hover:bg-[#1677b3]/10"
               >
                 <X className="w-5 h-5" />
               </button>
-              <div className="w-14 h-14 rounded-2xl bg-[#9dc4e8]/20 flex items-center justify-center mx-auto mb-4">
-                <Calendar className="w-7 h-7 text-[#5b8db8]" />
+              <div className="w-14 h-14 rounded-2xl bg-[#e6f2f8] dark:bg-[#1677b3]/20 flex items-center justify-center mx-auto mb-4">
+                <Calendar className="w-7 h-7 text-[#1677b3]" />
               </div>
               <h2
                 className={`text-xl font-semibold text-center mb-2 ${
-                  isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+                  isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
                 }`}
               >
                 Better insights take a little time
               </h2>
               <p
                 className={`text-sm text-center mb-5 leading-relaxed ${
-                  isDarkMode ? 'text-[#ece5de]/75' : 'text-[#8d654c]/75'
+                  isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'
                 }`}
               >
-                For more meaningful tracking, it&apos;s best to retake this check-in after{' '}
+                For more meaningful clinical tracking, it&apos;s best to retake this check-in after{' '}
                 <strong>2 weeks</strong>. You can still use Journaling or Day Logs anytime.
               </p>
               <div className="space-y-2.5">
@@ -576,8 +596,8 @@ export function CheckInFlow({
                   }}
                   className={`w-full min-h-[48px] py-3 rounded-2xl font-medium border ${
                     isDarkMode
-                      ? 'border-[#ece5de]/20 text-[#ece5de]'
-                      : 'border-[#8d654c]/20 text-[#8d654c]'
+                      ? 'border-[#223a46] text-[#eaf2f6]'
+                      : 'border-[#dce7ee] text-[#133447]'
                   }`}
                 >
                   Fill anyway
@@ -585,7 +605,7 @@ export function CheckInFlow({
                 <button
                   type="button"
                   onClick={() => setShowCooldownModal(null)}
-                  className="w-full min-h-[48px] py-3 rounded-2xl font-semibold bg-[#9dc4e8] text-white"
+                  className="w-full min-h-[48px] py-3 rounded-2xl font-semibold bg-[#1677b3] text-white"
                 >
                   Remind me later
                 </button>
@@ -597,7 +617,7 @@ export function CheckInFlow({
                       onNavigateToJournal();
                     }}
                     className={`w-full min-h-[44px] py-2 text-sm hover:underline ${
-                      isDarkMode ? 'text-[#ece5de]/70' : 'text-[#8d654c]/70'
+                      isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'
                     }`}
                   >
                     Go to Journal
@@ -611,7 +631,7 @@ export function CheckInFlow({
                       onNavigateToDayLog();
                     }}
                     className={`w-full min-h-[44px] py-2 text-sm hover:underline ${
-                      isDarkMode ? 'text-[#ece5de]/70' : 'text-[#8d654c]/70'
+                      isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'
                     }`}
                   >
                     Open Day Logs
@@ -638,7 +658,7 @@ export function CheckInFlow({
     const totalForScale = activeScale === 'gad7' ? 7 : 10;
 
     return (
-      <div className={`min-h-screen ${isDarkMode ? 'bg-[#1a1410]' : 'bg-[#ece5de]'} flex flex-col`}>
+      <div className={`min-h-screen ${isDarkMode ? 'bg-[#0b161b]' : 'bg-[#f4f8fa]'} flex flex-col`}>
         <div className="p-6 pb-4">
           <div className="max-w-lg mx-auto space-y-4">
             <div className="flex items-center justify-between">
@@ -656,24 +676,26 @@ export function CheckInFlow({
                   }
                 }}
                 aria-label="Go back"
-                className={`w-11 h-11 rounded-full flex items-center justify-center ${
-                  isDarkMode ? 'bg-[#2a2218] text-[#ece5de]' : 'bg-white/75 text-[#8d654c]'
+                className={`w-11 h-11 rounded-full border flex items-center justify-center ${
+                  isDarkMode
+                    ? 'bg-[#13222a] border-[#223a46] text-[#eaf2f6]'
+                    : 'bg-white border-[#dce7ee] text-[#133447]'
                 }`}
               >
                 <ArrowLeft className="w-5 h-5" />
               </button>
               <span
                 className={`text-sm font-medium tabular-nums ${
-                  isDarkMode ? 'text-[#ece5de]/70' : 'text-[#8d654c]/70'
+                  isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'
                 }`}
               >
                 {currentQuestion.category} · {questionIdx + 1}/{totalForScale}
               </span>
             </div>
 
-            <div className="w-full h-2 bg-white/40 dark:bg-[#2a2218] rounded-full overflow-hidden">
+            <div className="w-full h-2 bg-[#dce7ee] dark:bg-[#1a2f39] rounded-full overflow-hidden">
               <motion.div
-                className="h-full bg-[#ffb757]"
+                className="h-full bg-[#1677b3]"
                 animate={{ width: `${((questionIdx + 1) / totalForScale) * 100}%` }}
                 transition={{ duration: 0.25 }}
               />
@@ -686,7 +708,7 @@ export function CheckInFlow({
             {currentQuestion.timeframe && (
               <p
                 className={`text-center text-sm font-medium ${
-                  isDarkMode ? 'text-[#ddc4af]' : 'text-[#8d654c]/70'
+                  isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'
                 }`}
               >
                 {currentQuestion.timeframe}
@@ -694,7 +716,7 @@ export function CheckInFlow({
             )}
             <h2
               className={`text-2xl font-semibold text-center text-balance ${
-                isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+                isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
               }`}
             >
               {currentQuestion.text}
@@ -706,14 +728,14 @@ export function CheckInFlow({
                   key={option}
                   type="button"
                   onClick={() => handleAnswerQuestion(idx)}
-                  className={`w-full min-h-[56px] p-4 rounded-2xl text-left font-medium transition-all active:scale-[0.98] shadow-sm flex items-center justify-between ${
+                  className={`w-full min-h-[56px] p-4 rounded-2xl text-left font-medium transition-all active:scale-[0.98] shadow-sm border flex items-center justify-between ${
                     isDarkMode
-                      ? 'bg-[#2a2218] text-[#ece5de] hover:bg-[#33291d]'
-                      : 'bg-white/85 text-[#8d654c] hover:bg-white'
+                      ? 'bg-[#13222a] border-[#223a46] text-[#eaf2f6] hover:bg-[#1a2f39]'
+                      : 'bg-white border-[#dce7ee] text-[#133447] hover:border-[#1677b3]/50'
                   }`}
                 >
                   <span>{option}</span>
-                  <ChevronRight className="w-4 h-4 opacity-40" />
+                  <ChevronRight className="w-4 h-4 opacity-45" />
                 </button>
               ))}
             </div>
@@ -741,29 +763,29 @@ export function CheckInFlow({
       <>
         <div
           className={`min-h-screen ${
-            isDarkMode ? 'bg-[#1a1410]' : 'bg-[#ece5de]'
+            isDarkMode ? 'bg-[#0b161b]' : 'bg-[#f4f8fa]'
           } flex flex-col items-center justify-center p-6`}
         >
           <div className="w-full max-w-md space-y-6 text-center">
             <div className="flex flex-col items-center">
               <div
-                className={`w-40 h-40 rounded-full bg-gradient-to-br ${info.color} p-1 shadow-xl`}
+                className={`w-40 h-40 rounded-full bg-gradient-to-br ${info.color} p-1.5 shadow-xl`}
               >
                 <div
                   className={`w-full h-full rounded-full ${
-                    isDarkMode ? 'bg-[#1a1410]' : 'bg-white'
+                    isDarkMode ? 'bg-[#0b161b]' : 'bg-white'
                   } flex flex-col items-center justify-center`}
                 >
                   <div
                     className={`text-5xl font-bold tabular-nums ${
-                      isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+                      isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
                     }`}
                   >
                     {score}
                   </div>
                   <div
                     className={`text-sm ${
-                      isDarkMode ? 'text-[#ece5de]/50' : 'text-[#8d654c]/50'
+                      isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'
                     }`}
                   >
                     of {meta.max}
@@ -775,34 +797,40 @@ export function CheckInFlow({
             <div className="space-y-1.5">
               <h1
                 className={`text-2xl font-bold ${
-                  isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+                  isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
                 }`}
               >
                 {meta.title}
               </h1>
-              <p className={`text-sm ${isDarkMode ? 'text-[#ece5de]/60' : 'text-[#8d654c]/60'}`}>
-                {meta.sub} · <span className="font-semibold text-[#ffb757]">{info.level}</span>
+              <p className={`text-sm ${isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'}`}>
+                {meta.sub} · <span className="font-semibold text-[#1677b3]">{info.level}</span>
               </p>
             </div>
 
             <div
               className={`${
-                isDarkMode ? 'bg-[#2a2218]' : 'bg-white/85'
-              } rounded-2xl p-6 shadow-sm space-y-3 text-left`}
+                isDarkMode
+                  ? 'bg-[#13222a] border-[#223a46]'
+                  : 'bg-white border-[#dce7ee]'
+              } border rounded-2xl p-6 shadow-sm space-y-3 text-left`}
             >
               <p
                 className={`text-sm leading-relaxed ${
-                  isDarkMode ? 'text-[#ece5de]/85' : 'text-[#8d654c]/85'
+                  isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
                 }`}
               >
                 {info.message}
               </p>
-              <div className="p-3 rounded-xl bg-[#ffb757]/10 text-sm font-medium">
+              <div
+                className={`p-3 rounded-xl text-sm font-medium ${
+                  isDarkMode ? 'bg-[#1677b3]/15 text-[#eaf2f6]' : 'bg-[#e6f2f8] text-[#133447]'
+                }`}
+              >
                 {info.encouragement}
               </div>
             </div>
 
-            <p className={`text-xs ${isDarkMode ? 'text-[#ece5de]/50' : 'text-[#8d654c]/50'}`}>
+            <p className={`text-xs ${isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'}`}>
               This score is for self-reflection only, not a clinical diagnosis
             </p>
 
@@ -813,15 +841,17 @@ export function CheckInFlow({
                   setCurrentGame(nextGame);
                   setStage('game');
                 }}
-                className="w-full min-h-[52px] py-4 bg-[#ffb757] text-white rounded-2xl font-semibold text-lg shadow-lg shadow-[#ffb757]/20 active:scale-[0.98] transition-transform"
+                className="w-full min-h-[52px] py-4 bg-[#1677b3] hover:bg-[#126396] text-white rounded-2xl font-semibold text-lg shadow-lg shadow-[#1677b3]/20 active:scale-[0.98] transition-all"
               >
                 Continue to Focus Game
               </button>
               <button
                 type="button"
                 onClick={advanceAfterGameOrSkip}
-                className={`w-full min-h-[48px] py-3.5 rounded-2xl font-semibold active:scale-[0.98] transition-transform ${
-                  isDarkMode ? 'bg-[#2a2218] text-[#ece5de]' : 'bg-[#8d654c] text-white'
+                className={`w-full min-h-[48px] py-3.5 rounded-2xl font-semibold border active:scale-[0.98] transition-transform ${
+                  isDarkMode
+                    ? 'bg-[#13222a] border-[#223a46] text-[#eaf2f6]'
+                    : 'bg-white border-[#dce7ee] text-[#133447]'
                 }`}
               >
                 Skip Focus Game
@@ -916,38 +946,40 @@ export function CheckInFlow({
     return (
       <div
         className={`min-h-screen ${
-          isDarkMode ? 'bg-[#1a1410]' : 'bg-[#ece5de]'
+          isDarkMode ? 'bg-[#0b161b]' : 'bg-[#f4f8fa]'
         } flex items-center justify-center p-6`}
       >
         <div className="max-w-md w-full space-y-6 text-center">
-          <div className="w-20 h-20 bg-[#ffb757] rounded-2xl flex items-center justify-center mx-auto shadow-lg">
+          <div className="w-20 h-20 bg-gradient-to-br from-[#1677b3] to-[#74a43b] rounded-2xl flex items-center justify-center mx-auto shadow-lg">
             <Sparkles className="w-10 h-10 text-white" />
           </div>
           <h2
             className={`text-2xl font-bold ${
-              isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+              isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
             }`}
           >
-            Great job! 🎉
+            Great progress! 🌿
           </h2>
           <div
-            className={`${isDarkMode ? 'bg-[#2a2218]' : 'bg-white/75'} rounded-2xl p-5 space-y-2`}
+            className={`${
+              isDarkMode ? 'bg-[#13222a] border-[#223a46]' : 'bg-white border-[#dce7ee]'
+            } border rounded-2xl p-5 space-y-2`}
           >
             <h3
               className={`text-xl font-semibold ${
-                isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+                isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
               }`}
             >
               {info.title}
             </h3>
-            <p className={`text-sm ${isDarkMode ? 'text-[#ece5de]/70' : 'text-[#8d654c]/70'}`}>
+            <p className={`text-sm ${isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'}`}>
               {info.desc}
             </p>
           </div>
           <button
             type="button"
             onClick={() => setStage('questions')}
-            className="w-full min-h-[52px] py-4 bg-[#ffb757] text-white rounded-2xl font-semibold text-lg shadow-lg shadow-[#ffb757]/20"
+            className="w-full min-h-[52px] py-4 bg-[#1677b3] hover:bg-[#126396] text-white rounded-2xl font-semibold text-lg shadow-lg shadow-[#1677b3]/20"
           >
             Continue
           </button>
@@ -962,7 +994,7 @@ export function CheckInFlow({
         onComplete={handleJournalFinish}
         onSkip={() => {
           setStage('complete');
-          if (isFirstCheckIn && !readStorage('mindcheck_sync_preference_asked', false)) {
+          if (isFirstCheckIn && !readStorage(STORAGE_KEYS.syncPreferenceAsked, false)) {
             setTimeout(() => setShowConsentModal(true), 1200);
           }
         }}
@@ -1010,21 +1042,21 @@ export function CheckInFlow({
   }
 
   return (
-    <div className={`min-h-screen ${isDarkMode ? 'bg-[#1a1410]' : 'bg-[#ece5de]'} pb-24`}>
+    <div className={`min-h-screen ${isDarkMode ? 'bg-[#0b161b]' : 'bg-[#f4f8fa]'} pb-28`}>
       <div className="max-w-xl mx-auto p-6 space-y-5">
         <div className="text-center pt-4 space-y-2">
-          <div className="w-16 h-16 bg-[#ffb757] rounded-full flex items-center justify-center mx-auto shadow-md">
+          <div className="w-16 h-16 bg-gradient-to-br from-[#1677b3] to-[#74a43b] rounded-full flex items-center justify-center mx-auto shadow-md">
             <Sparkles className="w-8 h-8 text-white" />
           </div>
           <h1
             className={`text-2xl font-bold ${
-              isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+              isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
             }`}
           >
-            Check-in Complete!
+            Wellness Check-in Complete!
           </h1>
-          <p className={`text-sm ${isDarkMode ? 'text-[#ece5de]/70' : 'text-[#8d654c]/70'}`}>
-            Thank you for taking a mindful moment for yourself.
+          <p className={`text-sm ${isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'}`}>
+            Thank you for taking a mindful moment for your wellbeing.
           </p>
         </div>
 
@@ -1033,30 +1065,32 @@ export function CheckInFlow({
             <div
               key={c.title}
               className={`${
-                isDarkMode ? 'bg-[#2a2218]' : 'bg-white/85'
-              } rounded-2xl p-5 flex items-center justify-between shadow-sm`}
+                isDarkMode
+                  ? 'bg-[#13222a] border-[#223a46]'
+                  : 'bg-white border-[#dce7ee]'
+              } border rounded-2xl p-5 flex items-center justify-between shadow-sm`}
             >
               <div>
                 <h3
                   className={`font-semibold ${
-                    isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+                    isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
                   }`}
                 >
                   {c.title}
                 </h3>
-                <p className="text-xs text-[#ffb757] font-medium mt-0.5">{c.level}</p>
+                <p className="text-xs text-[#1677b3] font-medium mt-0.5">{c.level}</p>
               </div>
               <div className="text-right">
                 <span
                   className={`text-2xl font-bold tabular-nums ${
-                    isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+                    isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
                   }`}
                 >
                   {c.score}
                 </span>
                 <span
                   className={`text-xs ml-1 ${
-                    isDarkMode ? 'text-[#ece5de]/50' : 'text-[#8d654c]/50'
+                    isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'
                   }`}
                 >
                   / {c.max}
@@ -1068,11 +1102,11 @@ export function CheckInFlow({
           {goNoGoMetrics && (
             <div
               className={`${
-                isDarkMode ? 'bg-[#2a2218]' : 'bg-white/85'
-              } rounded-2xl p-4 flex items-center justify-between shadow-sm`}
+                isDarkMode ? 'bg-[#13222a] border-[#223a46]' : 'bg-white border-[#dce7ee]'
+              } border rounded-2xl p-4 flex items-center justify-between shadow-sm`}
             >
               <span className="text-sm font-medium">Go / No-Go Inhibition</span>
-              <span className="font-bold text-[#ffb757] tabular-nums">
+              <span className="font-bold text-[#74a43b] tabular-nums">
                 {goNoGoMetrics.inhibitionScore}% · {goNoGoMetrics.averageReactionTime}ms
               </span>
             </div>
@@ -1080,11 +1114,11 @@ export function CheckInFlow({
           {attentionMetrics && (
             <div
               className={`${
-                isDarkMode ? 'bg-[#2a2218]' : 'bg-white/85'
-              } rounded-2xl p-4 flex items-center justify-between shadow-sm`}
+                isDarkMode ? 'bg-[#13222a] border-[#223a46]' : 'bg-white border-[#dce7ee]'
+              } border rounded-2xl p-4 flex items-center justify-between shadow-sm`}
             >
               <span className="text-sm font-medium">Spatial Span</span>
-              <span className="font-bold text-[#ffb757] tabular-nums">
+              <span className="font-bold text-[#1677b3] tabular-nums">
                 Span {attentionMetrics.longestSequence} · {attentionMetrics.accuracy}%
               </span>
             </div>
@@ -1092,11 +1126,11 @@ export function CheckInFlow({
           {memoryMetrics && (
             <div
               className={`${
-                isDarkMode ? 'bg-[#2a2218]' : 'bg-white/85'
-              } rounded-2xl p-4 flex items-center justify-between shadow-sm`}
+                isDarkMode ? 'bg-[#13222a] border-[#223a46]' : 'bg-white border-[#dce7ee]'
+              } border rounded-2xl p-4 flex items-center justify-between shadow-sm`}
             >
               <span className="text-sm font-medium">Digit Span</span>
-              <span className="font-bold text-[#ffb757] tabular-nums">
+              <span className="font-bold text-[#1677b3] tabular-nums">
                 Span {memoryMetrics.longestSpan} · {memoryMetrics.accuracy}%
               </span>
             </div>
@@ -1104,11 +1138,11 @@ export function CheckInFlow({
           {countingMetrics && (
             <div
               className={`${
-                isDarkMode ? 'bg-[#2a2218]' : 'bg-white/85'
-              } rounded-2xl p-4 flex items-center justify-between shadow-sm`}
+                isDarkMode ? 'bg-[#13222a] border-[#223a46]' : 'bg-white border-[#dce7ee]'
+              } border rounded-2xl p-4 flex items-center justify-between shadow-sm`}
             >
               <span className="text-sm font-medium">Counting Accuracy</span>
-              <span className="font-bold text-[#ffb757] tabular-nums">
+              <span className="font-bold text-[#74a43b] tabular-nums">
                 {countingMetrics.accuracy}%
               </span>
             </div>
@@ -1116,27 +1150,33 @@ export function CheckInFlow({
         </div>
 
         {functionalImpairment !== null && (
-          <p className={`text-xs text-center ${isDarkMode ? 'text-[#ece5de]/60' : 'text-[#8d654c]/60'}`}>
+          <p className={`text-xs text-center ${isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'}`}>
             Functional impact noted: {PHQ9_FUNCTIONAL_QUESTION.options[functionalImpairment]}
           </p>
         )}
 
-        <div className="bg-[#ffb757]/10 border-2 border-[#ffb757]/30 rounded-2xl p-4">
+        <div
+          className={`rounded-2xl p-4 border ${
+            isDarkMode
+              ? 'bg-[#1677b3]/15 border-[#1677b3]/35'
+              : 'bg-[#e6f2f8] border-[#1677b3]/25'
+          }`}
+        >
           <p
             className={`text-xs leading-relaxed ${
-              isDarkMode ? 'text-[#ece5de]/80' : 'text-[#8d654c]/80'
+              isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
             }`}
           >
             <strong>Important:</strong> These results are for self-reflection only. If you&apos;re
             concerned about your mental health or experiencing a crisis, please speak with a
-            healthcare professional or contact crisis support.
+            healthcare clinician or contact crisis support.
           </p>
         </div>
 
         <button
           type="button"
           onClick={onComplete}
-          className="w-full min-h-[52px] py-4 bg-[#ffb757] text-white rounded-2xl font-semibold text-lg shadow-lg shadow-[#ffb757]/20 active:scale-[0.98] transition-transform"
+          className="w-full min-h-[52px] py-4 bg-[#1677b3] hover:bg-[#126396] text-white rounded-2xl font-semibold text-lg shadow-lg shadow-[#1677b3]/20 active:scale-[0.98] transition-all"
         >
           View My Trends
         </button>
@@ -1146,15 +1186,15 @@ export function CheckInFlow({
         <ResearchConsentModal
           isDarkMode={isDarkMode}
           onChooseBackend={() => {
-            writeStorage('mindcheck_sync_preference_asked', true);
-            writeStorage('mindcheck_cloud_backup_enabled', true);
-            writeStorage('mindcheck_cloud_backup_preference', 'accepted');
+            writeStorage(STORAGE_KEYS.syncPreferenceAsked, true);
+            writeStorage(STORAGE_KEYS.cloudBackupEnabled, true);
+            writeStorage(STORAGE_KEYS.cloudBackupPreference, 'accepted');
             setShowConsentModal(false);
           }}
           onChooseLocal={() => {
-            writeStorage('mindcheck_sync_preference_asked', true);
-            writeStorage('mindcheck_cloud_backup_enabled', false);
-            writeStorage('mindcheck_cloud_backup_preference', 'declined');
+            writeStorage(STORAGE_KEYS.syncPreferenceAsked, true);
+            writeStorage(STORAGE_KEYS.cloudBackupEnabled, false);
+            writeStorage(STORAGE_KEYS.cloudBackupPreference, 'declined');
             setShowConsentModal(false);
           }}
         />

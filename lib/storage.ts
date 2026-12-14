@@ -1,3 +1,4 @@
+import { BRAND_CONFIG, LEGACY_STORAGE_KEYS, STORAGE_KEYS } from '@/config/brand';
 import type {
   CheckInHistoryItem,
   DayLogDataMap,
@@ -7,8 +8,8 @@ import type {
   ReminderPreferences,
 } from '@/types/mindcheck';
 
-export const APP_VERSION = '1.9.0';
-export const STORAGE_UPDATED_EVENT = 'mindcheck-secure-storage-updated';
+export const APP_VERSION = BRAND_CONFIG.version;
+export const STORAGE_UPDATED_EVENT = STORAGE_KEYS.storageEvent;
 
 const DEFAULT_PREFERENCES: ReminderPreferences = {
   frequency: 'weekly',
@@ -44,7 +45,14 @@ export function subscribeStorageUpdates(callback: () => void): () => void {
 export function readStorage<T>(key: string, fallback: T): T {
   if (!isBrowser()) return fallback;
   try {
-    const raw = window.localStorage.getItem(key);
+    let raw = window.localStorage.getItem(key);
+    if (raw === null && LEGACY_STORAGE_KEYS[key]) {
+      const legacyRaw = window.localStorage.getItem(LEGACY_STORAGE_KEYS[key]);
+      if (legacyRaw !== null) {
+        window.localStorage.setItem(key, legacyRaw);
+        raw = legacyRaw;
+      }
+    }
     if (raw === null) return fallback;
     try {
       return JSON.parse(raw) as T;
@@ -72,6 +80,9 @@ export function removeStorage(key: string): void {
   if (!isBrowser()) return;
   try {
     window.localStorage.removeItem(key);
+    if (LEGACY_STORAGE_KEYS[key]) {
+      window.localStorage.removeItem(LEGACY_STORAGE_KEYS[key]);
+    }
     emitStorageUpdated(key);
   } catch (err) {
     console.error(`Error removing storage key "${key}":`, err);
@@ -80,15 +91,15 @@ export function removeStorage(key: string): void {
 
 export function getOrCreateUserId(): string {
   if (!isBrowser()) return 'local-user';
-  const existing = window.localStorage.getItem('mindcheck_user_id');
+  const existing = readStorage<string | null>(STORAGE_KEYS.userId, null);
   if (existing) return existing;
-  const generated = `mc_${Math.random().toString(36).slice(2, 10)}${Date.now().toString(36).slice(-4)}`;
-  window.localStorage.setItem('mindcheck_user_id', generated);
+  const generated = `${BRAND_CONFIG.userIdPrefix}${Math.random().toString(36).slice(2, 10)}${Date.now().toString(36).slice(-4)}`;
+  window.localStorage.setItem(STORAGE_KEYS.userId, generated);
   return generated;
 }
 
 export function getPreferences(): ReminderPreferences {
-  const stored = readStorage<Partial<ReminderPreferences>>('mindcheck_preferences', {});
+  const stored = readStorage<Partial<ReminderPreferences>>(STORAGE_KEYS.preferences, {});
   return {
     frequency: stored.frequency || DEFAULT_PREFERENCES.frequency,
     timePreference: stored.timePreference || DEFAULT_PREFERENCES.timePreference,
@@ -98,7 +109,7 @@ export function getPreferences(): ReminderPreferences {
 }
 
 export function savePreferences(prefs: ReminderPreferences): void {
-  writeStorage('mindcheck_preferences', prefs);
+  writeStorage(STORAGE_KEYS.preferences, prefs);
 }
 
 export function computeNextNotificationAt(prefs: ReminderPreferences): string {
@@ -113,7 +124,7 @@ export function computeNextNotificationAt(prefs: ReminderPreferences): string {
 }
 
 export function getCheckInHistory(): CheckInHistoryItem[] {
-  return readStorage<CheckInHistoryItem[]>('mindcheck_history', []);
+  return readStorage<CheckInHistoryItem[]>(STORAGE_KEYS.history, []);
 }
 
 export function saveCheckInResult(entry: CheckInHistoryItem): void {
@@ -123,11 +134,11 @@ export function saveCheckInResult(entry: CheckInHistoryItem): void {
     id: entry.id || `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
   };
   history.unshift(item);
-  writeStorage('mindcheck_history', history);
+  writeStorage(STORAGE_KEYS.history, history);
 }
 
 export function getGameMetrics(): GameMetricRecord[] {
-  return readStorage<GameMetricRecord[]>('mindcheck_game_metrics', []);
+  return readStorage<GameMetricRecord[]>(STORAGE_KEYS.gameMetrics, []);
 }
 
 export function saveGameMetric(metric: GameMetricRecord): void {
@@ -139,31 +150,39 @@ export function saveGameMetric(metric: GameMetricRecord): void {
     timestamp: metric.timestamp || new Date().toISOString(),
   };
   existing.unshift(record);
-  writeStorage('mindcheck_game_metrics', existing);
+  writeStorage(STORAGE_KEYS.gameMetrics, existing);
   if (isBrowser()) {
-    window.localStorage.setItem(`mindcheck_games_${today}`, 'true');
+    window.localStorage.setItem(`${STORAGE_KEYS.gamesDatePrefix}${today}`, 'true');
   }
 }
 
+export function hasGameActivityOnDate(isoDate: string): boolean {
+  if (!isBrowser()) return false;
+  return Boolean(
+    window.localStorage.getItem(`${STORAGE_KEYS.gamesDatePrefix}${isoDate}`) ||
+      window.localStorage.getItem(`mindcheck_games_${isoDate}`)
+  );
+}
+
 export function getJournalEntries(): JournalEntry[] {
-  return readStorage<JournalEntry[]>('mindcheck_journal_entries_all', []);
+  return readStorage<JournalEntry[]>(STORAGE_KEYS.journalEntries, []);
 }
 
 export function saveJournalEntry(entry: JournalEntry): void {
   const entries = getJournalEntries();
   if (!entries.some((e) => e.id === entry.id)) {
     entries.unshift(entry);
-    writeStorage('mindcheck_journal_entries_all', entries);
+    writeStorage(STORAGE_KEYS.journalEntries, entries);
   }
-  const counts = readStorage<Record<string, number>>('mindcheck_hashtag_count', {});
+  const counts = readStorage<Record<string, number>>(STORAGE_KEYS.hashtagCount, {});
   entry.hashtags.forEach((tag) => {
     counts[tag] = (counts[tag] || 0) + 1;
   });
-  writeStorage('mindcheck_hashtag_count', counts);
+  writeStorage(STORAGE_KEYS.hashtagCount, counts);
 }
 
 export function getDayLogData(): DayLogDataMap {
-  return readStorage<DayLogDataMap>('mindcheck_ema_data', {});
+  return readStorage<DayLogDataMap>(STORAGE_KEYS.dayLogData, {});
 }
 
 export function saveDayLogSection(
@@ -173,11 +192,11 @@ export function saveDayLogSection(
   const data = getDayLogData();
   if (!data[dateKey]) data[dateKey] = [];
   data[dateKey].push(sectionRecord);
-  writeStorage('mindcheck_ema_data', data);
+  writeStorage(STORAGE_KEYS.dayLogData, data);
 }
 
 export function getErrorLogs(): ErrorLogEntry[] {
-  return readStorage<ErrorLogEntry[]>('mindcheck_error_logs', []);
+  return readStorage<ErrorLogEntry[]>(STORAGE_KEYS.errorLogs, []);
 }
 
 export function logAppError(type: ErrorLogEntry['type'], message: string, stack?: string): void {
@@ -193,14 +212,14 @@ export function logAppError(type: ErrorLogEntry['type'], message: string, stack?
       appVersion: APP_VERSION,
     });
     if (logs.length > 50) logs.length = 50;
-    window.localStorage.setItem('mindcheck_error_logs', JSON.stringify(logs));
+    window.localStorage.setItem(STORAGE_KEYS.errorLogs, JSON.stringify(logs));
   } catch {
     // ignore
   }
 }
 
 export function clearErrorLogs(): void {
-  removeStorage('mindcheck_error_logs');
+  removeStorage(STORAGE_KEYS.errorLogs);
 }
 
 export function downloadFile(content: string, filename: string, mimeType: string): void {
@@ -225,6 +244,7 @@ export function exportUserData(format: 'json' | 'csv' | 'txt'): void {
 
   if (format === 'json') {
     const payload = {
+      brand: BRAND_CONFIG.name,
       exportedAt: new Date().toISOString(),
       appVersion: APP_VERSION,
       userId: getOrCreateUserId(),
@@ -233,7 +253,11 @@ export function exportUserData(format: 'json' | 'csv' | 'txt'): void {
       journalEntries: journal,
       dayLogs,
     };
-    downloadFile(JSON.stringify(payload, null, 2), `mindcheck-export-${dateStr}.json`, 'application/json');
+    downloadFile(
+      JSON.stringify(payload, null, 2),
+      `${BRAND_CONFIG.exportPrefix}-export-${dateStr}.json`,
+      'application/json'
+    );
     return;
   }
 
@@ -263,12 +287,16 @@ export function exportUserData(format: 'json' | 'csv' | 'txt'): void {
         `Journal,"${j.date}",${j.checkin_type || 'individual'},,,,,,"${clean} [${j.emotions.join(', ')}]"`
       );
     });
-    downloadFile(rows.join('\n'), `mindcheck-export-${dateStr}.csv`, 'text/csv');
+    downloadFile(
+      rows.join('\n'),
+      `${BRAND_CONFIG.exportPrefix}-export-${dateStr}.csv`,
+      'text/csv'
+    );
     return;
   }
 
   const lines: string[] = [
-    `MindCheck Wellness Export (${dateStr})`,
+    `${BRAND_CONFIG.name} Export (${dateStr})`,
     `App Version: v${APP_VERSION}`,
     '==========================================',
     '',
@@ -285,45 +313,47 @@ export function exportUserData(format: 'json' | 'csv' | 'txt'): void {
     ),
     '',
     `JOURNAL ENTRIES (${journal.length})`,
-    ...journal.map(
-      (j) =>
-        `- ${j.date} [${j.emotions.join(', ')}]: ${j.entry}`
-    ),
+    ...journal.map((j) => `- ${j.date} [${j.emotions.join(', ')}]: ${j.entry}`),
   ];
-  downloadFile(lines.join('\n'), `mindcheck-export-${dateStr}.txt`, 'text/plain');
+  downloadFile(
+    lines.join('\n'),
+    `${BRAND_CONFIG.exportPrefix}-export-${dateStr}.txt`,
+    'text/plain'
+  );
 }
 
-export function clearMindCheckData(scope: 'records' | 'all'): void {
+export function clearWellnessData(scope: 'records' | 'all'): void {
   const keysToClear = [
-    'mindcheck_history',
-    'mindcheck_game_metrics',
-    'mindcheck_journal_entries_all',
-    'mindcheck_ema_data',
-    'mindcheck_ema_history',
-    'mindcheck_last_phq9',
-    'mindcheck_last_pss',
-    'mindcheck_last_rses',
-    'mindcheck_last_gad7',
-    'mindcheck_last_assessment',
-    'mindcheck_hashtag_count',
-    'mindcheck_used_journal_prompts',
-    'mindcheck_custom_emotions',
-    'mindcheck_support_followup',
+    STORAGE_KEYS.history,
+    STORAGE_KEYS.gameMetrics,
+    STORAGE_KEYS.journalEntries,
+    STORAGE_KEYS.dayLogData,
+    STORAGE_KEYS.dayLogHistory,
+    STORAGE_KEYS.lastPhq9,
+    STORAGE_KEYS.lastPss,
+    STORAGE_KEYS.lastRses,
+    STORAGE_KEYS.lastGad7,
+    STORAGE_KEYS.lastAssessment,
+    STORAGE_KEYS.hashtagCount,
+    STORAGE_KEYS.usedJournalPrompts,
+    STORAGE_KEYS.customEmotions,
+    STORAGE_KEYS.supportFollowup,
   ];
   keysToClear.forEach((k) => removeStorage(k));
 
   if (isBrowser()) {
     Object.keys(window.localStorage).forEach((key) => {
-      if (key.startsWith('mindcheck_games_')) {
+      if (key.startsWith(STORAGE_KEYS.gamesDatePrefix) || key.startsWith('mindcheck_games_')) {
         window.localStorage.removeItem(key);
       }
     });
     if (scope === 'all') {
-      removeStorage('mindcheck_preferences');
-      removeStorage('mindcheck_onboarded');
-      removeStorage('mindcheck_sync_preference_asked');
-      removeStorage('mindcheck_cloud_backup_enabled');
-      removeStorage('mindcheck_cloud_backup_preference');
+      removeStorage(STORAGE_KEYS.preferences);
+      removeStorage(STORAGE_KEYS.onboarded);
+      removeStorage(STORAGE_KEYS.syncPreferenceAsked);
+      removeStorage(STORAGE_KEYS.cloudBackupEnabled);
+      removeStorage(STORAGE_KEYS.cloudBackupPreference);
+      removeStorage(STORAGE_KEYS.notifBannerDismissed);
     }
   }
   emitStorageUpdated('clear');

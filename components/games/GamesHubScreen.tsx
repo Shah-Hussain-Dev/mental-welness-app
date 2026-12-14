@@ -92,7 +92,7 @@ export function GamesHubScreen({ onBack, isDarkMode = false }: GamesHubScreenPro
       subtitle: 'Go/No-Go Task',
       description: 'Test your impulse control and selective responding',
       icon: Target,
-      gradient: 'from-green-400 to-emerald-500',
+      gradient: 'from-[#74a43b] to-[#5a8a29]',
     },
     {
       id: 'attention' as const,
@@ -100,7 +100,7 @@ export function GamesHubScreen({ onBack, isDarkMode = false }: GamesHubScreenPro
       subtitle: 'Sequence Memory Task',
       description: 'Measure your spatial working memory',
       icon: Eye,
-      gradient: 'from-blue-400 to-sky-500',
+      gradient: 'from-[#1677b3] to-[#2b95d6]',
     },
     {
       id: 'memory' as const,
@@ -108,7 +108,7 @@ export function GamesHubScreen({ onBack, isDarkMode = false }: GamesHubScreenPro
       subtitle: 'Number Memory Task',
       description: 'Challenge your working memory with digits',
       icon: Brain,
-      gradient: 'from-purple-400 to-pink-500',
+      gradient: 'from-[#4f7cac] to-[#1677b3]',
     },
     {
       id: 'counting' as const,
@@ -116,23 +116,29 @@ export function GamesHubScreen({ onBack, isDarkMode = false }: GamesHubScreenPro
       subtitle: 'Backward Counting Task',
       description: 'Assess your concentration and mental calculation',
       icon: Calculator,
-      gradient: 'from-cyan-400 to-teal-500',
+      gradient: 'from-[#0d9488] to-[#1677b3]',
     },
   ];
 
   return (
-    <div className={`min-h-screen ${isDarkMode ? 'bg-[#1a1410]' : 'bg-[#ece5de]'} pb-24`}>
+    <div
+      className={`min-h-screen ${
+        isDarkMode
+          ? 'bg-gradient-to-b from-[#07141a] via-[#0b1b23] to-[#08151c]'
+          : 'bg-gradient-to-b from-[#dff0fa] via-[#eef6fa] to-[#f4faf6]'
+      } pb-24`}
+    >
       <div className="max-w-3xl mx-auto p-5 pt-6 space-y-5">
         <div>
           <BackButton onClick={onBack} isDarkMode={isDarkMode} className="mb-4" />
           <h1
-            className={`text-3xl font-semibold ${
-              isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+            className={`text-3xl font-semibold tracking-tight ${
+              isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
             } mb-1`}
           >
             Cognitive Games
           </h1>
-          <p className={isDarkMode ? 'text-[#ece5de]/60' : 'text-[#8d654c]/60'}>
+          <p className={isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'}>
             Train your focus, attention, and memory
           </p>
         </div>
@@ -140,23 +146,27 @@ export function GamesHubScreen({ onBack, isDarkMode = false }: GamesHubScreenPro
         <div
           className={`${
             isDarkMode
-              ? 'bg-[#ffb757]/15 border-[#ffb757]/35'
-              : 'bg-[#ffb757]/10 border-[#ffb757]/30'
-          } border-2 rounded-2xl p-5`}
+              ? 'bg-[#1677b3]/15 border-[#1677b3]/35'
+              : 'bg-[#e6f2f8] border-[#1677b3]/25'
+          } border rounded-2xl p-5`}
         >
           <div className="flex gap-3">
-            <Sparkles className="w-5 h-5 text-[#ffb757] flex-shrink-0 mt-0.5" />
+            <Sparkles
+              className={`w-5 h-5 flex-shrink-0 mt-0.5 ${
+                isDarkMode ? 'text-[#3ea3df]' : 'text-[#1677b3]'
+              }`}
+            />
             <div>
               <h3
                 className={`font-semibold ${
-                  isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+                  isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
                 } mb-1`}
               >
                 About These Games
               </h3>
               <p
                 className={`text-sm ${
-                  isDarkMode ? 'text-[#ece5de]/70' : 'text-[#8d654c]/70'
+                  isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'
                 } leading-relaxed`}
               >
                 These cognitive games help track your mental agility over time. Play them regularly
@@ -177,35 +187,35 @@ export function GamesHubScreen({ onBack, isDarkMode = false }: GamesHubScreenPro
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.06 * idx }}
                 onClick={() => setActiveGame(g.id)}
-                className={`w-full min-h-[104px] ${
+                className={`w-full min-h-[104px] border ${
                   isDarkMode
-                    ? 'bg-[#2a2218] hover:bg-[#33291d]'
-                    : 'bg-white/85 hover:bg-white'
+                    ? 'bg-[#13222a] hover:bg-[#1a2f39] border-[#223a46]'
+                    : 'bg-white hover:bg-[#f8fbfd] border-[#dce7ee]'
                 } rounded-2xl p-5 text-left transition-all active:scale-[0.98] shadow-sm flex items-center gap-4`}
               >
                 <div
-                  className={`w-14 h-14 bg-gradient-to-br ${g.gradient} rounded-2xl flex items-center justify-center flex-shrink-0`}
+                  className={`w-14 h-14 bg-gradient-to-br ${g.gradient} rounded-2xl flex items-center justify-center flex-shrink-0 shadow-sm`}
                 >
                   <Icon className="w-7 h-7 text-white" strokeWidth={2} />
                 </div>
                 <div className="flex-1 min-w-0">
                   <h3
                     className={`font-semibold text-base ${
-                      isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+                      isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
                     }`}
                   >
                     {g.title}
                   </h3>
                   <p
                     className={`text-xs ${
-                      isDarkMode ? 'text-[#ece5de]/60' : 'text-[#8d654c]/60'
+                      isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'
                     }`}
                   >
                     {g.subtitle}
                   </p>
                   <p
                     className={`text-xs mt-1 ${
-                      isDarkMode ? 'text-[#ece5de]/50' : 'text-[#8d654c]/50'
+                      isDarkMode ? 'text-[#9eb7c4]/80' : 'text-[#567282]/85'
                     }`}
                   >
                     {g.description}
@@ -213,7 +223,7 @@ export function GamesHubScreen({ onBack, isDarkMode = false }: GamesHubScreenPro
                 </div>
                 <span
                   className={`text-xl ${
-                    isDarkMode ? 'text-[#ece5de]/35' : 'text-[#8d654c]/35'
+                    isDarkMode ? 'text-[#3ea3df]/70' : 'text-[#1677b3]/60'
                   }`}
                 >
                   →
@@ -224,34 +234,36 @@ export function GamesHubScreen({ onBack, isDarkMode = false }: GamesHubScreenPro
         </div>
 
         <div
-          className={`${isDarkMode ? 'bg-[#2a2218]' : 'bg-white/80'} rounded-2xl p-5 shadow-sm`}
+          className={`border ${
+            isDarkMode ? 'bg-[#13222a] border-[#223a46]' : 'bg-white border-[#dce7ee]'
+          } rounded-2xl p-5 shadow-sm`}
         >
           <h3
             className={`font-semibold ${
-              isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+              isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
             } mb-3`}
           >
             Tips for Best Results
           </h3>
           <ul
             className={`space-y-2 text-sm ${
-              isDarkMode ? 'text-[#ece5de]/70' : 'text-[#8d654c]/70'
+              isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'
             }`}
           >
             <li className="flex gap-2">
-              <span className="text-[#ffb757]">•</span>
+              <span className="text-[#74a43b]">•</span>
               <span>Play in a quiet environment with minimal distractions</span>
             </li>
             <li className="flex gap-2">
-              <span className="text-[#ffb757]">•</span>
+              <span className="text-[#1677b3]">•</span>
               <span>Respond as quickly and accurately as possible</span>
             </li>
             <li className="flex gap-2">
-              <span className="text-[#ffb757]">•</span>
+              <span className="text-[#74a43b]">•</span>
               <span>Track your scores over time to see improvements</span>
             </li>
             <li className="flex gap-2">
-              <span className="text-[#ffb757]">•</span>
+              <span className="text-[#1677b3]">•</span>
               <span>Don&apos;t worry about individual performances — trends matter more</span>
             </li>
           </ul>

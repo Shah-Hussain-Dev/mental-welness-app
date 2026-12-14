@@ -135,7 +135,7 @@ export function GoNoGoGame({
     return (
       <div
         className={`min-h-screen ${
-          isDarkMode ? 'bg-[#1a1410]' : 'bg-[#ece5de]'
+          isDarkMode ? 'bg-[#0b161b]' : 'bg-[#f4f8fa]'
         } flex items-center justify-center p-6`}
       >
         <motion.div
@@ -143,20 +143,29 @@ export function GoNoGoGame({
           animate={{ opacity: 1, y: 0 }}
           className="max-w-md w-full text-center"
         >
-          <p className="text-sm font-semibold text-[#ffb757] mb-2">Response Control</p>
+          <p
+            className={`text-sm font-semibold mb-2 ${
+              isDarkMode ? 'text-[#8ec450]' : 'text-[#74a43b]'
+            }`}
+          >
+            Response Control
+          </p>
           <h1
             className={`text-3xl font-bold mb-4 ${
-              isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+              isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
             }`}
           >
             Go / No-Go
           </h1>
-          <div className="w-24 h-24 bg-[#ffb757]/15 rounded-full flex items-center justify-center mx-auto mb-4">
-            <Zap className="w-12 h-12 text-[#ffb757]" fill="currentColor" />
+          <div className="w-24 h-24 bg-[#74a43b]/15 rounded-full flex items-center justify-center mx-auto mb-4">
+            <Zap
+              className={`w-12 h-12 ${isDarkMode ? 'text-[#8ec450]' : 'text-[#74a43b]'}`}
+              fill="currentColor"
+            />
           </div>
           <h2
             className={`text-xl font-bold mb-6 ${
-              isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+              isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
             }`}
           >
             {metrics.inhibitionScore >= 80 ? 'Great Focus!' : 'Keep Practicing!'}
@@ -164,60 +173,60 @@ export function GoNoGoGame({
 
           <div className="grid grid-cols-3 gap-3 mb-6">
             <div
-              className={`${
-                isDarkMode ? 'bg-[#2a2218]' : 'bg-white/85'
+              className={`border ${
+                isDarkMode ? 'bg-[#13222a] border-[#223a46]' : 'bg-white border-[#dce7ee]'
               } rounded-2xl p-4 shadow-sm`}
             >
               <div
                 className={`text-2xl font-bold tabular-nums ${
-                  isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+                  isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
                 }`}
               >
                 {metrics.hits}
               </div>
               <div
                 className={`text-xs mt-1 ${
-                  isDarkMode ? 'text-[#ece5de]/60' : 'text-[#8d654c]/60'
+                  isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'
                 }`}
               >
                 Hits
               </div>
             </div>
             <div
-              className={`${
-                isDarkMode ? 'bg-[#2a2218]' : 'bg-white/85'
+              className={`border ${
+                isDarkMode ? 'bg-[#13222a] border-[#223a46]' : 'bg-white border-[#dce7ee]'
               } rounded-2xl p-4 shadow-sm`}
             >
               <div
                 className={`text-2xl font-bold tabular-nums ${
-                  isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+                  isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
                 }`}
               >
                 {metrics.inhibitionScore}%
               </div>
               <div
                 className={`text-xs mt-1 ${
-                  isDarkMode ? 'text-[#ece5de]/60' : 'text-[#8d654c]/60'
+                  isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'
                 }`}
               >
                 Inhibition
               </div>
             </div>
             <div
-              className={`${
-                isDarkMode ? 'bg-[#2a2218]' : 'bg-white/85'
+              className={`border ${
+                isDarkMode ? 'bg-[#13222a] border-[#223a46]' : 'bg-white border-[#dce7ee]'
               } rounded-2xl p-4 shadow-sm`}
             >
               <div
                 className={`text-2xl font-bold tabular-nums ${
-                  isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+                  isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
                 }`}
               >
                 {metrics.averageReactionTime}ms
               </div>
               <div
                 className={`text-xs mt-1 ${
-                  isDarkMode ? 'text-[#ece5de]/60' : 'text-[#8d654c]/60'
+                  isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'
                 }`}
               >
                 Avg Time
@@ -228,7 +237,7 @@ export function GoNoGoGame({
           <button
             type="button"
             onClick={() => onComplete(metrics)}
-            className="w-full min-h-[52px] bg-gradient-to-r from-[#ff8a65] to-[#ff7043] text-white font-semibold py-4 rounded-2xl shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-transform"
+            className="w-full min-h-[52px] bg-gradient-to-r from-[#1677b3] to-[#126396] text-white font-semibold py-4 rounded-2xl shadow-lg shadow-[#1677b3]/20 flex items-center justify-center gap-2 active:scale-[0.98] transition-transform"
           >
             <span>Continue Journey</span>
             <ChevronRight className="w-5 h-5" />
@@ -240,7 +249,7 @@ export function GoNoGoGame({
 
   if (started) {
     return (
-      <div className={`min-h-screen ${isDarkMode ? 'bg-[#1a1410]' : 'bg-[#ece5de]'} flex flex-col`}>
+      <div className={`min-h-screen ${isDarkMode ? 'bg-[#0b161b]' : 'bg-[#f4f8fa]'} flex flex-col`}>
         <div className="p-6 pb-4">
           <div className="max-w-md mx-auto">
             <div className="flex items-center justify-between mb-3">
@@ -250,18 +259,20 @@ export function GoNoGoGame({
                     type="button"
                     onClick={onBack}
                     aria-label="Go back"
-                    className={`w-11 h-11 ${
-                      isDarkMode ? 'bg-[#2a2218]' : 'bg-white/70'
+                    className={`w-11 h-11 border ${
+                      isDarkMode
+                        ? 'bg-[#13222a] border-[#223a46]'
+                        : 'bg-white border-[#dce7ee]'
                     } rounded-full flex items-center justify-center active:scale-95 transition-transform`}
                   >
                     <ArrowLeft
-                      className={`w-5 h-5 ${isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'}`}
+                      className={`w-5 h-5 ${isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'}`}
                     />
                   </button>
                 )}
                 <h2
                   className={`text-lg font-semibold ${
-                    isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+                    isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
                   }`}
                 >
                   Focus Game
@@ -269,17 +280,23 @@ export function GoNoGoGame({
               </div>
               <span
                 className={`text-sm font-medium tabular-nums ${
-                  isDarkMode ? 'text-[#ece5de]/70' : 'text-[#8d654c]/70'
+                  isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'
                 }`}
               >
                 {Math.min(trialIndex + 1, TOTAL_TRIALS)} / {TOTAL_TRIALS}
               </span>
             </div>
-            <div className="w-full h-1.5 bg-white/30 rounded-full overflow-hidden">
+            <div
+              className={`w-full h-1.5 rounded-full overflow-hidden ${
+                isDarkMode ? 'bg-[#1a2f39]' : 'bg-[#dce7ee]'
+              }`}
+            >
               <motion.div
-                className="h-full bg-[#ffb757]"
+                className="h-full bg-[#74a43b]"
                 initial={{ width: 0 }}
-                animate={{ width: `${(Math.min(trialIndex + 1, TOTAL_TRIALS) / TOTAL_TRIALS) * 100}%` }}
+                animate={{
+                  width: `${(Math.min(trialIndex + 1, TOTAL_TRIALS) / TOTAL_TRIALS) * 100}%`,
+                }}
                 transition={{ duration: 0.25 }}
               />
             </div>
@@ -289,15 +306,15 @@ export function GoNoGoGame({
         <div className="px-6 pb-2">
           <div className="max-w-md mx-auto">
             <div
-              className={`${
-                isDarkMode ? 'bg-[#2a2218]' : 'bg-white/70'
+              className={`border ${
+                isDarkMode ? 'bg-[#13222a] border-[#223a46]' : 'bg-white border-[#dce7ee]'
               } rounded-2xl p-4 text-sm ${
-                isDarkMode ? 'text-[#ece5de]/85' : 'text-[#8d654c]/85'
+                isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
               } space-y-1`}
             >
               <p>
                 <strong>Tap</strong> when you see the{' '}
-                <span className="text-[#ffb757] font-semibold">yellow circle</span>
+                <span className="text-[#74a43b] font-semibold">green circle</span>
               </p>
               <p>
                 <strong>Don&apos;t tap</strong> when you see the{' '}
@@ -319,9 +336,11 @@ export function GoNoGoGame({
                 transition={{ duration: 0.15 }}
                 onClick={handleStimulusTap}
                 className={`w-44 h-44 ${
-                  stimulus === 'go' ? 'rounded-full bg-[#ffb757]' : 'rounded-2xl bg-[#2c3e50]'
+                  stimulus === 'go'
+                    ? 'rounded-full bg-[#74a43b]'
+                    : 'rounded-2xl bg-[#133447] ring-2 ring-[#223a46]'
                 } shadow-2xl active:scale-95 transition-transform relative flex items-center justify-center`}
-                aria-label={stimulus === 'go' ? 'Yellow circle - tap' : 'Dark square - wait'}
+                aria-label={stimulus === 'go' ? 'Green circle - tap' : 'Dark square - wait'}
               >
                 {feedback && (
                   <motion.div
@@ -347,7 +366,7 @@ export function GoNoGoGame({
   return (
     <div
       className={`min-h-screen ${
-        isDarkMode ? 'bg-[#1a1410]' : 'bg-[#ece5de]'
+        isDarkMode ? 'bg-[#0b161b]' : 'bg-[#f4f8fa]'
       } flex items-center justify-center p-6`}
     >
       <div className="max-w-md w-full text-center relative">
@@ -357,10 +376,16 @@ export function GoNoGoGame({
           </div>
         )}
 
-        <p className="text-sm font-semibold text-[#ffb757] mb-2">Response Control</p>
+        <p
+          className={`text-sm font-semibold mb-2 ${
+            isDarkMode ? 'text-[#8ec450]' : 'text-[#74a43b]'
+          }`}
+        >
+          Response Control
+        </p>
         <h1
           className={`text-4xl font-bold mb-8 ${
-            isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+            isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
           }`}
         >
           Go / No-Go
@@ -368,31 +393,52 @@ export function GoNoGoGame({
 
         <div className="flex items-center justify-center gap-8 mb-8">
           <div className="flex flex-col items-center gap-3">
-            <div className="w-20 h-20 rounded-2xl bg-amber-50 border-2 border-[#ffb757]/30 flex items-center justify-center">
-              <div className="w-12 h-12 rounded-full bg-[#ffb757]" />
+            <div
+              className={`w-20 h-20 rounded-2xl border-2 flex items-center justify-center ${
+                isDarkMode
+                  ? 'bg-[#74a43b]/15 border-[#74a43b]/35'
+                  : 'bg-[#eef6e5] border-[#74a43b]/30'
+              }`}
+            >
+              <div className="w-12 h-12 rounded-full bg-[#74a43b]" />
             </div>
-            <span className="text-sm font-bold text-[#ffb757]">TAP!</span>
+            <span
+              className={`text-sm font-bold ${
+                isDarkMode ? 'text-[#8ec450]' : 'text-[#74a43b]'
+              }`}
+            >
+              TAP!
+            </span>
           </div>
           <div className="flex flex-col items-center gap-3">
-            <div className="w-20 h-20 rounded-2xl bg-slate-100 border-2 border-slate-300 flex items-center justify-center">
-              <div className="w-12 h-12 rounded-lg bg-[#2c3e50]" />
+            <div
+              className={`w-20 h-20 rounded-2xl border-2 flex items-center justify-center ${
+                isDarkMode
+                  ? 'bg-[#1a2f39] border-[#223a46]'
+                  : 'bg-[#eaf2f6] border-[#dce7ee]'
+              }`}
+            >
+              <div className="w-12 h-12 rounded-lg bg-[#133447]" />
             </div>
-            <span className={`text-sm font-bold ${isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'}`}>
+            <span className={`text-sm font-bold ${isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'}`}>
               WAIT!
             </span>
           </div>
         </div>
 
         <div
-          className={`${
-            isDarkMode ? 'bg-[#2a2218]' : 'bg-white/80'
+          className={`border ${
+            isDarkMode ? 'bg-[#13222a] border-[#223a46]' : 'bg-white border-[#dce7ee]'
           } rounded-2xl p-6 mb-8 text-left space-y-3`}
         >
-          <p className={`${isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'} leading-relaxed`}>
-            When you see a <span className="font-semibold text-[#ffb757]">yellow circle</span>, tap
-            as fast as you can!
+          <p className={`${isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'} leading-relaxed`}>
+            When you see a{' '}
+            <span className={`font-semibold ${isDarkMode ? 'text-[#8ec450]' : 'text-[#74a43b]'}`}>
+              green circle
+            </span>
+            , tap as fast as you can!
           </p>
-          <p className={`${isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'} leading-relaxed`}>
+          <p className={`${isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'} leading-relaxed`}>
             When you see a <span className="font-semibold">dark square</span>, don&apos;t tap!
           </p>
         </div>
@@ -400,7 +446,7 @@ export function GoNoGoGame({
         <button
           type="button"
           onClick={() => setStarted(true)}
-          className="w-full min-h-[52px] bg-gradient-to-r from-[#ff8a65] to-[#ff7043] text-white font-semibold py-4 rounded-2xl shadow-lg flex items-center justify-center gap-2 mb-3 active:scale-[0.98] transition-transform"
+          className="w-full min-h-[52px] bg-gradient-to-r from-[#1677b3] to-[#126396] text-white font-semibold py-4 rounded-2xl shadow-lg shadow-[#1677b3]/20 flex items-center justify-center gap-2 mb-3 active:scale-[0.98] transition-transform"
         >
           <span>Start Challenge</span>
           <ChevronRight className="w-5 h-5" />
@@ -412,8 +458,8 @@ export function GoNoGoGame({
             onClick={onSkip}
             className={`w-full min-h-[44px] py-3 rounded-2xl font-medium transition-colors ${
               isDarkMode
-                ? 'text-[#ece5de]/60 hover:text-[#ece5de]'
-                : 'text-[#8d654c]/60 hover:text-[#8d654c]'
+                ? 'text-[#9eb7c4] hover:text-[#eaf2f6]'
+                : 'text-[#567282] hover:text-[#133447]'
             }`}
           >
             Skip for now

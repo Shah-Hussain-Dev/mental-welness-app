@@ -83,7 +83,7 @@ export function CountingGame({
     return (
       <div
         className={`min-h-screen ${
-          isDarkMode ? 'bg-[#1a1410]' : 'bg-[#ece5de]'
+          isDarkMode ? 'bg-[#0b161b]' : 'bg-[#f4f8fa]'
         } flex items-center justify-center p-6`}
       >
         <motion.div
@@ -91,17 +91,17 @@ export function CountingGame({
           animate={{ scale: 1, opacity: 1 }}
           className="text-center max-w-sm"
         >
-          <div className="w-20 h-20 bg-[#ffb757] rounded-full flex items-center justify-center mx-auto mb-4">
+          <div className="w-20 h-20 bg-[#74a43b] rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
             <Check className="w-10 h-10 text-white" strokeWidth={3} />
           </div>
           <h2
             className={`text-2xl font-semibold ${
-              isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+              isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
             } mb-2`}
           >
-            Well done! 🎯
+            Well done!
           </h2>
-          <p className={isDarkMode ? 'text-[#ece5de]/70' : 'text-[#8d654c]/70'}>
+          <p className={isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'}>
             This helps us understand your focus and concentration
           </p>
         </motion.div>
@@ -113,7 +113,7 @@ export function CountingGame({
     return (
       <div
         className={`min-h-screen ${
-          isDarkMode ? 'bg-[#1a1410]' : 'bg-[#ece5de]'
+          isDarkMode ? 'bg-[#0b161b]' : 'bg-[#f4f8fa]'
         } flex items-center justify-center p-6`}
       >
         <div className="max-w-md w-full text-center relative">
@@ -123,28 +123,34 @@ export function CountingGame({
             </div>
           )}
 
-          <p className="text-sm font-semibold text-[#ffb757] mb-2">Focus &amp; Calculation</p>
+          <p
+            className={`text-sm font-semibold mb-2 ${
+              isDarkMode ? 'text-[#3ea3df]' : 'text-[#1677b3]'
+            }`}
+          >
+            Focus &amp; Calculation
+          </p>
           <h1
             className={`text-4xl font-bold mb-8 ${
-              isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+              isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
             }`}
           >
             Count Backward
           </h1>
 
           <div
-            className={`${
-              isDarkMode ? 'bg-[#2a2218]' : 'bg-white/80'
+            className={`border ${
+              isDarkMode ? 'bg-[#13222a] border-[#223a46]' : 'bg-white border-[#dce7ee]'
             } rounded-3xl p-7 shadow-sm mb-8`}
           >
             <div className="flex items-center justify-center gap-4 text-2xl font-bold tabular-nums">
-              <span className="text-[#ffb757]">100</span>
-              <span className={isDarkMode ? 'text-[#ece5de]/40' : 'text-[#8d654c]/40'}>→</span>
-              <span className="text-[#ffb757]">93</span>
-              <span className={isDarkMode ? 'text-[#ece5de]/40' : 'text-[#8d654c]/40'}>→</span>
-              <span className="text-[#ffb757]">86</span>
+              <span className={isDarkMode ? 'text-[#3ea3df]' : 'text-[#1677b3]'}>100</span>
+              <span className={isDarkMode ? 'text-[#9eb7c4]/60' : 'text-[#567282]/60'}>→</span>
+              <span className={isDarkMode ? 'text-[#3ea3df]' : 'text-[#1677b3]'}>93</span>
+              <span className={isDarkMode ? 'text-[#9eb7c4]/60' : 'text-[#567282]/60'}>→</span>
+              <span className={isDarkMode ? 'text-[#3ea3df]' : 'text-[#1677b3]'}>86</span>
             </div>
-            <p className={`text-xs mt-3 ${isDarkMode ? 'text-[#ece5de]/60' : 'text-[#8d654c]/60'}`}>
+            <p className={`text-xs mt-3 ${isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'}`}>
               Subtract 7 at each step
             </p>
           </div>
@@ -157,7 +163,7 @@ export function CountingGame({
               setStepStartTimestamp(now);
               setStarted(true);
             }}
-            className="w-full min-h-[52px] bg-gradient-to-r from-[#ff8a65] to-[#ff7043] text-white font-semibold py-4 rounded-2xl shadow-lg flex items-center justify-center gap-2 mb-3 active:scale-[0.98] transition-transform"
+            className="w-full min-h-[52px] bg-gradient-to-r from-[#1677b3] to-[#126396] text-white font-semibold py-4 rounded-2xl shadow-lg shadow-[#1677b3]/20 flex items-center justify-center gap-2 mb-3 active:scale-[0.98] transition-transform"
           >
             <Calculator className="w-5 h-5" />
             <span>Start Challenge</span>
@@ -170,8 +176,8 @@ export function CountingGame({
               onClick={onSkip}
               className={`w-full min-h-[44px] py-3 rounded-2xl font-medium transition-colors ${
                 isDarkMode
-                  ? 'text-[#ece5de]/60 hover:text-[#ece5de]'
-                  : 'text-[#8d654c]/60 hover:text-[#8d654c]'
+                  ? 'text-[#9eb7c4] hover:text-[#eaf2f6]'
+                  : 'text-[#567282] hover:text-[#133447]'
               }`}
             >
               Skip for now
@@ -183,7 +189,7 @@ export function CountingGame({
   }
 
   return (
-    <div className={`min-h-screen ${isDarkMode ? 'bg-[#1a1410]' : 'bg-[#ece5de]'} flex flex-col`}>
+    <div className={`min-h-screen ${isDarkMode ? 'bg-[#0b161b]' : 'bg-[#f4f8fa]'} flex flex-col`}>
       <div className="p-6 pb-3">
         <div className="max-w-md mx-auto">
           <div className="flex items-center justify-between mb-3">
@@ -193,18 +199,20 @@ export function CountingGame({
                   type="button"
                   onClick={onBack}
                   aria-label="Go back"
-                  className={`w-11 h-11 ${
-                    isDarkMode ? 'bg-[#2a2218]' : 'bg-white/70'
+                  className={`w-11 h-11 border ${
+                    isDarkMode
+                      ? 'bg-[#13222a] border-[#223a46]'
+                      : 'bg-white border-[#dce7ee]'
                   } rounded-full flex items-center justify-center active:scale-95 transition-transform`}
                 >
                   <ArrowLeft
-                    className={`w-5 h-5 ${isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'}`}
+                    className={`w-5 h-5 ${isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'}`}
                   />
                 </button>
               )}
               <h2
                 className={`text-lg font-semibold ${
-                  isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+                  isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
                 }`}
               >
                 Count Backward
@@ -212,15 +220,19 @@ export function CountingGame({
             </div>
             <span
               className={`text-sm font-medium tabular-nums ${
-                isDarkMode ? 'text-[#ece5de]/70' : 'text-[#8d654c]/70'
+                isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'
               }`}
             >
               {step + 1} / {TOTAL_STEPS}
             </span>
           </div>
-          <div className="w-full h-1.5 bg-white/30 rounded-full overflow-hidden">
+          <div
+            className={`w-full h-1.5 rounded-full overflow-hidden ${
+              isDarkMode ? 'bg-[#1a2f39]' : 'bg-[#dce7ee]'
+            }`}
+          >
             <motion.div
-              className="h-full bg-[#ffb757]"
+              className="h-full bg-[#1677b3]"
               animate={{ width: `${((step + 1) / TOTAL_STEPS) * 100}%` }}
               transition={{ duration: 0.25 }}
             />
@@ -231,12 +243,12 @@ export function CountingGame({
       <div className="flex-1 flex flex-col items-center justify-center px-6 pb-10">
         <div className="max-w-md w-full space-y-4">
           <div className="text-center">
-            <p className={`text-sm mb-1 ${isDarkMode ? 'text-[#ece5de]/60' : 'text-[#8d654c]/60'}`}>
+            <p className={`text-sm mb-1 ${isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'}`}>
               Subtract 7 from
             </p>
             <div
               className={`text-5xl font-bold tabular-nums ${
-                isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+                isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
               }`}
             >
               {currentNumber}
@@ -244,14 +256,16 @@ export function CountingGame({
           </div>
 
           <div
-            className={`${
-              isDarkMode ? 'bg-[#2a2218]' : 'bg-white/85'
-            } rounded-3xl p-4 shadow-md min-h-[76px] flex items-center justify-center`}
+            className={`border ${
+              isDarkMode ? 'bg-[#13222a] border-[#223a46]' : 'bg-white border-[#dce7ee]'
+            } rounded-3xl p-4 shadow-sm min-h-[76px] flex items-center justify-center`}
           >
             {stepFeedback ? (
               <span
                 className={`text-sm font-semibold ${
-                  stepFeedback === 'correct' ? 'text-green-600' : 'text-red-500'
+                  stepFeedback === 'correct'
+                    ? 'text-[#74a43b] dark:text-[#8ec450]'
+                    : 'text-red-500'
                 }`}
               >
                 {stepFeedback === 'correct' ? 'Correct! Next...' : `Expected ${expectedAnswer}. Next...`}
@@ -260,10 +274,12 @@ export function CountingGame({
               <div
                 className={`text-4xl font-bold tabular-nums ${
                   input
-                    ? 'text-[#ffb757]'
+                    ? isDarkMode
+                      ? 'text-[#3ea3df]'
+                      : 'text-[#1677b3]'
                     : isDarkMode
-                    ? 'text-[#ece5de]/25'
-                    : 'text-[#8d654c]/25'
+                    ? 'text-[#9eb7c4]/30'
+                    : 'text-[#567282]/30'
                 }`}
               >
                 {input || '?'}
@@ -279,9 +295,11 @@ export function CountingGame({
                     key={n}
                     type="button"
                     onClick={() => appendDigit(String(n))}
-                    className={`min-h-[52px] rounded-2xl text-2xl font-semibold tabular-nums active:scale-95 transition-transform ${
-                      isDarkMode ? 'bg-[#2a2218] text-[#ece5de]' : 'bg-white/85 text-[#8d654c]'
-                    } shadow-sm`}
+                    className={`min-h-[52px] rounded-2xl border text-2xl font-semibold tabular-nums active:scale-95 transition-transform shadow-sm ${
+                      isDarkMode
+                        ? 'bg-[#13222a] border-[#223a46] text-[#eaf2f6] hover:bg-[#1a2f39]'
+                        : 'bg-white border-[#dce7ee] text-[#133447] hover:bg-[#eaf2f6]'
+                    }`}
                   >
                     {n}
                   </button>
@@ -292,31 +310,33 @@ export function CountingGame({
                 <button
                   type="button"
                   onClick={() => setInput('')}
-                  className={`min-h-[52px] rounded-2xl text-sm font-semibold active:scale-95 transition-transform ${
+                  className={`min-h-[52px] rounded-2xl border text-sm font-semibold active:scale-95 transition-transform shadow-sm ${
                     isDarkMode
-                      ? 'bg-[#2a2218] text-[#ece5de]/70'
-                      : 'bg-white/85 text-[#8d654c]/70'
-                  } shadow-sm`}
+                      ? 'bg-[#13222a] border-[#223a46] text-[#9eb7c4]'
+                      : 'bg-white border-[#dce7ee] text-[#567282]'
+                  }`}
                 >
                   Clear
                 </button>
                 <button
                   type="button"
                   onClick={() => appendDigit('0')}
-                  className={`min-h-[52px] rounded-2xl text-2xl font-semibold tabular-nums active:scale-95 transition-transform ${
-                    isDarkMode ? 'bg-[#2a2218] text-[#ece5de]' : 'bg-white/85 text-[#8d654c]'
-                  } shadow-sm`}
+                  className={`min-h-[52px] rounded-2xl border text-2xl font-semibold tabular-nums active:scale-95 transition-transform shadow-sm ${
+                    isDarkMode
+                      ? 'bg-[#13222a] border-[#223a46] text-[#eaf2f6] hover:bg-[#1a2f39]'
+                      : 'bg-white border-[#dce7ee] text-[#133447] hover:bg-[#eaf2f6]'
+                  }`}
                 >
                   0
                 </button>
                 <button
                   type="button"
                   onClick={() => setInput((prev) => prev.slice(0, -1))}
-                  className={`min-h-[52px] rounded-2xl text-lg font-semibold active:scale-95 transition-transform ${
+                  className={`min-h-[52px] rounded-2xl border text-lg font-semibold active:scale-95 transition-transform shadow-sm ${
                     isDarkMode
-                      ? 'bg-[#2a2218] text-[#ece5de]/70'
-                      : 'bg-white/85 text-[#8d654c]/70'
-                  } shadow-sm`}
+                      ? 'bg-[#13222a] border-[#223a46] text-[#9eb7c4]'
+                      : 'bg-white border-[#dce7ee] text-[#567282]'
+                  }`}
                 >
                   ←
                 </button>
@@ -328,8 +348,10 @@ export function CountingGame({
                 disabled={input === ''}
                 className={`w-full min-h-[52px] rounded-2xl font-semibold text-white shadow-lg transition-all ${
                   input
-                    ? 'bg-gradient-to-r from-[#ffb757] to-[#ff9a3d] active:scale-[0.98]'
-                    : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                    ? 'bg-gradient-to-r from-[#1677b3] to-[#126396] shadow-[#1677b3]/20 active:scale-[0.98]'
+                    : isDarkMode
+                    ? 'bg-[#1a2f39] text-[#9eb7c4]/50 cursor-not-allowed'
+                    : 'bg-[#dce7ee] text-[#567282]/60 cursor-not-allowed'
                 }`}
               >
                 Submit Answer
@@ -346,7 +368,7 @@ export function CountingGame({
               type="button"
               onClick={onSkip}
               className={`w-full min-h-[44px] py-2 font-medium ${
-                isDarkMode ? 'text-[#ece5de]/60' : 'text-[#8d654c]/60'
+                isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'
               }`}
             >
               Pause &amp; skip for now

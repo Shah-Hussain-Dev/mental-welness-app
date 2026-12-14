@@ -28,13 +28,13 @@ export function JournalEntryDetail({
   });
 
   return (
-    <div className={`min-h-screen ${isDarkMode ? 'bg-[#1a1410]' : 'bg-[#ece5de]'} pb-20`}>
+    <div className={`min-h-screen ${isDarkMode ? 'bg-[#0b161b]' : 'bg-[#f4f8fa]'} pb-20`}>
       <div className="max-w-2xl mx-auto p-6 space-y-6">
         <div className="flex items-center gap-4">
           <BackButton onClick={onBack} isDarkMode={isDarkMode} />
           <h1
             className={`text-2xl font-bold ${
-              isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+              isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
             }`}
           >
             Journal Entry
@@ -44,22 +44,22 @@ export function JournalEntryDetail({
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          className={`rounded-3xl p-6 shadow-md space-y-5 ${
-            isDarkMode ? 'bg-[#2a2218]' : 'bg-white'
+          className={`rounded-3xl border p-6 shadow-sm space-y-5 ${
+            isDarkMode ? 'bg-[#13222a] border-[#223a46]' : 'bg-white border-[#dce7ee]'
           }`}
         >
           <div
             className={`pb-4 border-b ${
-              isDarkMode ? 'border-[#8d654c]/20' : 'border-[#ddc4af]'
+              isDarkMode ? 'border-[#223a46]' : 'border-[#dce7ee]'
             }`}
           >
             <div className="flex items-center gap-2 mb-3">
               <Calendar
-                className={`w-4 h-4 ${isDarkMode ? 'text-[#ece5de]/50' : 'text-[#8d654c]/50'}`}
+                className={`w-4 h-4 ${isDarkMode ? 'text-[#3ea3df]' : 'text-[#1677b3]'}`}
               />
               <span
                 className={`text-sm font-medium ${
-                  isDarkMode ? 'text-[#ece5de]/75' : 'text-[#8d654c]/75'
+                  isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'
                 }`}
               >
                 {formattedDate}
@@ -71,14 +71,16 @@ export function JournalEntryDetail({
                 {entry.emotions.map((emo) => (
                   <div
                     key={emo}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-medium ${
-                      isDarkMode ? 'bg-[#1a1410] text-[#ece5de]' : 'bg-[#ece5de] text-[#8d654c]'
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-medium border ${
+                      isDarkMode
+                        ? 'bg-[#1a2f39] border-[#223a46] text-[#eaf2f6]'
+                        : 'bg-[#f4f8fa] border-[#dce7ee] text-[#133447]'
                     }`}
                   >
                     <span>{getEmotionEmoji(emo)}</span>
                     <span>{emo}</span>
                     {entry.moodIntensities?.[emo] && (
-                      <span className="text-xs opacity-60 tabular-nums">
+                      <span className="text-xs opacity-65 tabular-nums">
                         ({entry.moodIntensities[emo]}/10)
                       </span>
                     )}
@@ -89,17 +91,23 @@ export function JournalEntryDetail({
           </div>
 
           {entry.prompt && (
-            <div className={`p-4 rounded-2xl ${isDarkMode ? 'bg-[#1a1410]' : 'bg-[#ece5de]'}`}>
+            <div
+              className={`p-4 rounded-2xl border ${
+                isDarkMode
+                  ? 'bg-[#0b161b] border-[#223a46]'
+                  : 'bg-[#f4f8fa] border-[#dce7ee]'
+              }`}
+            >
               <p
                 className={`text-xs font-semibold mb-1 ${
-                  isDarkMode ? 'text-[#ece5de]/50' : 'text-[#8d654c]/50'
+                  isDarkMode ? 'text-[#3ea3df]' : 'text-[#1677b3]'
                 }`}
               >
                 Prompt
               </p>
               <p
                 className={`text-sm italic ${
-                  isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+                  isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
                 }`}
               >
                 &ldquo;{entry.prompt}&rdquo;
@@ -109,7 +117,7 @@ export function JournalEntryDetail({
 
           <p
             className={`text-base leading-relaxed whitespace-pre-wrap ${
-              isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+              isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
             }`}
           >
             {entry.entry}
@@ -135,7 +143,7 @@ export function JournalEntryDetail({
               {entry.hashtags.map((tag) => (
                 <span
                   key={tag}
-                  className="bg-[#ffb757] text-white px-3 py-1 rounded-xl text-xs font-semibold"
+                  className="bg-[#1677b3] text-white px-3 py-1 rounded-xl text-xs font-semibold"
                 >
                   #{tag}
                 </span>
@@ -145,8 +153,10 @@ export function JournalEntryDetail({
         </motion.div>
 
         <div
-          className={`rounded-2xl p-4 flex items-center justify-between text-xs ${
-            isDarkMode ? 'bg-[#2a2218] text-[#ece5de]/55' : 'bg-white/60 text-[#8d654c]/60'
+          className={`rounded-2xl border p-4 flex items-center justify-between text-xs ${
+            isDarkMode
+              ? 'bg-[#13222a] border-[#223a46] text-[#9eb7c4]'
+              : 'bg-white border-[#dce7ee] text-[#567282]'
           }`}
         >
           <span>Created: {new Date(entry.timestamp).toLocaleString()}</span>

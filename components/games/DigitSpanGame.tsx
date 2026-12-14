@@ -167,7 +167,7 @@ export function DigitSpanGame({
     return (
       <div
         className={`min-h-screen ${
-          isDarkMode ? 'bg-[#1a1410]' : 'bg-[#ece5de]'
+          isDarkMode ? 'bg-[#0b161b]' : 'bg-[#f4f8fa]'
         } flex items-center justify-center p-6`}
       >
         <motion.div
@@ -175,17 +175,17 @@ export function DigitSpanGame({
           animate={{ scale: 1, opacity: 1 }}
           className="text-center max-w-sm"
         >
-          <div className="w-20 h-20 bg-[#ffb757] rounded-full flex items-center justify-center mx-auto mb-4">
+          <div className="w-20 h-20 bg-[#74a43b] rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
             <Check className="w-10 h-10 text-white" strokeWidth={3} />
           </div>
           <h2
             className={`text-2xl font-semibold ${
-              isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+              isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
             }`}
           >
             Great Memory!
           </h2>
-          <p className={`text-sm mt-2 ${isDarkMode ? 'text-[#ece5de]/70' : 'text-[#8d654c]/70'}`}>
+          <p className={`text-sm mt-2 ${isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'}`}>
             Longest span recalled: {longestSpan} digits
           </p>
         </motion.div>
@@ -197,7 +197,7 @@ export function DigitSpanGame({
     return (
       <div
         className={`min-h-screen ${
-          isDarkMode ? 'bg-[#1a1410]' : 'bg-[#ece5de]'
+          isDarkMode ? 'bg-[#0b161b]' : 'bg-[#f4f8fa]'
         } flex items-center justify-center p-6`}
       >
         <div className="max-w-md w-full text-center relative">
@@ -207,10 +207,16 @@ export function DigitSpanGame({
             </div>
           )}
 
-          <p className="text-sm font-semibold text-[#ffb757] mb-2">Digit Span</p>
+          <p
+            className={`text-sm font-semibold mb-2 ${
+              isDarkMode ? 'text-[#3ea3df]' : 'text-[#1677b3]'
+            }`}
+          >
+            Digit Span
+          </p>
           <h1
             className={`text-4xl font-bold mb-8 ${
-              isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+              isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
             }`}
           >
             Number Memory
@@ -223,8 +229,10 @@ export function DigitSpanGame({
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ delay: idx * 0.2 }}
-                className={`w-16 h-16 rounded-2xl flex items-center justify-center text-3xl font-bold tabular-nums ${
-                  isDarkMode ? 'bg-[#2a2218] text-[#ece5de]' : 'bg-white/75 text-[#8d654c]'
+                className={`w-16 h-16 rounded-2xl border flex items-center justify-center text-3xl font-bold tabular-nums shadow-sm ${
+                  isDarkMode
+                    ? 'bg-[#13222a] border-[#223a46] text-[#eaf2f6]'
+                    : 'bg-white border-[#dce7ee] text-[#133447]'
                 }`}
               >
                 {num}
@@ -233,15 +241,18 @@ export function DigitSpanGame({
           </div>
 
           <div
-            className={`${
-              isDarkMode ? 'bg-[#2a2218]' : 'bg-white/80'
+            className={`border ${
+              isDarkMode ? 'bg-[#13222a] border-[#223a46]' : 'bg-white border-[#dce7ee]'
             } rounded-2xl p-6 mb-8 text-left space-y-2`}
           >
-            <p className={`${isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'} leading-relaxed`}>
-              Watch the <span className="font-semibold text-[#ffb757]">numbers</span> appear one by
-              one. Then, enter them back in the <strong>same order</strong>!
+            <p className={`${isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'} leading-relaxed`}>
+              Watch the{' '}
+              <span className={`font-semibold ${isDarkMode ? 'text-[#3ea3df]' : 'text-[#1677b3]'}`}>
+                numbers
+              </span>{' '}
+              appear one by one. Then, enter them back in the <strong>same order</strong>!
             </p>
-            <p className={`text-sm ${isDarkMode ? 'text-[#ece5de]/70' : 'text-[#8d654c]/70'}`}>
+            <p className={`text-sm ${isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'}`}>
               The sequence gets longer as you succeed. Test your working memory!
             </p>
           </div>
@@ -249,7 +260,7 @@ export function DigitSpanGame({
           <button
             type="button"
             onClick={() => setStarted(true)}
-            className="w-full min-h-[52px] bg-gradient-to-r from-[#ff8a65] to-[#ff7043] text-white font-semibold py-4 rounded-2xl shadow-lg flex items-center justify-center gap-2 mb-3 active:scale-[0.98] transition-transform"
+            className="w-full min-h-[52px] bg-gradient-to-r from-[#1677b3] to-[#126396] text-white font-semibold py-4 rounded-2xl shadow-lg shadow-[#1677b3]/20 flex items-center justify-center gap-2 mb-3 active:scale-[0.98] transition-transform"
           >
             <span>Start Challenge</span>
             <ChevronRight className="w-5 h-5" />
@@ -261,8 +272,8 @@ export function DigitSpanGame({
               onClick={onSkip}
               className={`w-full min-h-[44px] py-3 rounded-2xl font-medium transition-colors ${
                 isDarkMode
-                  ? 'text-[#ece5de]/60 hover:text-[#ece5de]'
-                  : 'text-[#8d654c]/60 hover:text-[#8d654c]'
+                  ? 'text-[#9eb7c4] hover:text-[#eaf2f6]'
+                  : 'text-[#567282] hover:text-[#133447]'
               }`}
             >
               Skip for now
@@ -274,7 +285,7 @@ export function DigitSpanGame({
   }
 
   return (
-    <div className={`min-h-screen ${isDarkMode ? 'bg-[#1a1410]' : 'bg-[#ece5de]'} flex flex-col`}>
+    <div className={`min-h-screen ${isDarkMode ? 'bg-[#0b161b]' : 'bg-[#f4f8fa]'} flex flex-col`}>
       <div className="p-6 pb-4">
         <div className="max-w-md mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -283,18 +294,20 @@ export function DigitSpanGame({
                 type="button"
                 onClick={onBack}
                 aria-label="Go back"
-                className={`w-11 h-11 ${
-                  isDarkMode ? 'bg-[#2a2218]' : 'bg-white/70'
+                className={`w-11 h-11 border ${
+                  isDarkMode
+                    ? 'bg-[#13222a] border-[#223a46]'
+                    : 'bg-white border-[#dce7ee]'
                 } rounded-full flex items-center justify-center active:scale-95 transition-transform`}
               >
                 <ArrowLeft
-                  className={`w-5 h-5 ${isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'}`}
+                  className={`w-5 h-5 ${isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'}`}
                 />
               </button>
             )}
             <h2
               className={`text-lg font-semibold ${
-                isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+                isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
               }`}
             >
               Digit Span Game
@@ -302,7 +315,7 @@ export function DigitSpanGame({
           </div>
           <span
             className={`text-sm font-medium tabular-nums ${
-              isDarkMode ? 'text-[#ece5de]/70' : 'text-[#8d654c]/70'
+              isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'
             }`}
           >
             Trial {trialCount + 1}
@@ -313,17 +326,17 @@ export function DigitSpanGame({
       <div className="px-6 pb-4">
         <div className="max-w-md mx-auto">
           <div
-            className={`${
-              isDarkMode ? 'bg-[#2a2218]' : 'bg-white/70'
+            className={`border ${
+              isDarkMode ? 'bg-[#13222a] border-[#223a46]' : 'bg-white border-[#dce7ee]'
             } rounded-2xl p-3.5 text-center`}
           >
             {phase === 'showing' && (
-              <p className={`text-sm ${isDarkMode ? 'text-[#ece5de]/85' : 'text-[#8d654c]/85'}`}>
+              <p className={`text-sm ${isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'}`}>
                 <strong>{digits.length} Digits</strong> — Watch carefully!
               </p>
             )}
             {phase === 'input' && (
-              <p className={`text-sm ${isDarkMode ? 'text-[#ece5de]/85' : 'text-[#8d654c]/85'}`}>
+              <p className={`text-sm ${isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'}`}>
                 <strong>Your turn!</strong> Enter the numbers ({userInput.length}/{digits.length})
               </p>
             )}
@@ -331,7 +344,7 @@ export function DigitSpanGame({
               <p
                 className={`text-sm font-semibold ${
                   feedback === 'correct'
-                    ? 'text-green-600 dark:text-green-400'
+                    ? 'text-[#74a43b] dark:text-[#8ec450]'
                     : 'text-red-600 dark:text-red-400'
                 }`}
               >
@@ -353,7 +366,7 @@ export function DigitSpanGame({
                   animate={{ scale: 1, opacity: 1 }}
                   exit={{ scale: 0.7, opacity: 0 }}
                   transition={{ duration: 0.2 }}
-                  className="w-32 h-32 rounded-3xl flex items-center justify-center text-6xl font-bold tabular-nums bg-[#ffb757] text-white shadow-2xl"
+                  className="w-32 h-32 rounded-3xl flex items-center justify-center text-6xl font-bold tabular-nums bg-gradient-to-br from-[#1677b3] to-[#126396] text-white shadow-2xl"
                 >
                   {digits[activeDigitIndex]}
                 </motion.div>
@@ -364,8 +377,10 @@ export function DigitSpanGame({
                   {userInput.map((d, idx) => (
                     <div
                       key={idx}
-                      className={`w-12 h-14 rounded-xl flex items-center justify-center text-2xl font-bold tabular-nums ${
-                        isDarkMode ? 'bg-[#2a2218] text-[#ece5de]' : 'bg-white/80 text-[#8d654c]'
+                      className={`w-12 h-14 rounded-xl border flex items-center justify-center text-2xl font-bold tabular-nums ${
+                        isDarkMode
+                          ? 'bg-[#13222a] border-[#223a46] text-[#eaf2f6]'
+                          : 'bg-white border-[#dce7ee] text-[#133447]'
                       }`}
                     >
                       {d}
@@ -374,7 +389,7 @@ export function DigitSpanGame({
                   {userInput.length < digits.length && (
                     <div
                       className={`w-12 h-14 rounded-xl border-2 border-dashed ${
-                        isDarkMode ? 'border-[#ece5de]/25' : 'border-[#8d654c]/25'
+                        isDarkMode ? 'border-[#3ea3df]/35' : 'border-[#1677b3]/30'
                       }`}
                     />
                   )}
@@ -384,7 +399,7 @@ export function DigitSpanGame({
               {phase === 'feedback' && (
                 <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }}>
                   {feedback === 'correct' ? (
-                    <Check className="w-20 h-20 text-green-500" strokeWidth={2.5} />
+                    <Check className="w-20 h-20 text-[#74a43b]" strokeWidth={2.5} />
                   ) : (
                     <X className="w-20 h-20 text-red-500" strokeWidth={2.5} />
                   )}
@@ -401,10 +416,10 @@ export function DigitSpanGame({
                     key={num}
                     type="button"
                     onClick={() => handleDigitPress(num)}
-                    className={`aspect-square min-h-[48px] rounded-2xl text-2xl font-semibold tabular-nums active:scale-90 transition-all ${
+                    className={`aspect-square min-h-[48px] rounded-2xl border text-2xl font-semibold tabular-nums active:scale-90 transition-all shadow-sm ${
                       isDarkMode
-                        ? 'bg-[#2a2218] text-[#ece5de] hover:bg-[#3a2f1f]'
-                        : 'bg-white/80 text-[#8d654c] hover:bg-white'
+                        ? 'bg-[#13222a] border-[#223a46] text-[#eaf2f6] hover:bg-[#1a2f39]'
+                        : 'bg-white border-[#dce7ee] text-[#133447] hover:bg-[#eaf2f6]'
                     }`}
                   >
                     {num}
@@ -431,7 +446,7 @@ export function DigitSpanGame({
                     <button
                       type="button"
                       onClick={handleSubmit}
-                      className="flex-[2] min-h-[48px] bg-gradient-to-r from-[#ffb757] to-[#ff9f43] text-white font-semibold py-3 rounded-2xl flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-transform"
+                      className="flex-[2] min-h-[48px] bg-gradient-to-r from-[#1677b3] to-[#126396] text-white font-semibold py-3 rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-[#1677b3]/20 active:scale-95 transition-transform"
                     >
                       <Check className="w-5 h-5" />
                       <span>Submit Answer</span>

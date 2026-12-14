@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+import { BRAND_CONFIG } from '@/config/brand';
 import './globals.css';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -23,19 +24,19 @@ export const viewport: Viewport = {
   userScalable: false,
   viewportFit: 'cover',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ece5de' },
-    { media: '(prefers-color-scheme: dark)', color: '#1a1410' },
+    { media: '(prefers-color-scheme: light)', color: BRAND_CONFIG.pwa.themeColorLight },
+    { media: '(prefers-color-scheme: dark)', color: BRAND_CONFIG.pwa.themeColorDark },
   ],
 };
 
 export const metadata: Metadata = {
-  title: 'MindCheck',
-  description: 'Daily mental wellness check-ins, mood tracking, and mindfulness games.',
-  applicationName: 'MindCheck',
+  title: BRAND_CONFIG.name,
+  description: BRAND_CONFIG.description,
+  applicationName: BRAND_CONFIG.name,
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
-    title: 'MindCheck',
+    title: BRAND_CONFIG.name,
   },
   icons: {
     icon: [
@@ -46,14 +47,14 @@ export const metadata: Metadata = {
     apple: '/icons/apple-touch-icon.png',
   },
   openGraph: {
-    title: 'MindCheck',
-    description: 'Daily mental wellness check-ins, mood tracking, and mindfulness games.',
+    title: BRAND_CONFIG.name,
+    description: BRAND_CONFIG.description,
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'MindCheck',
-    description: 'Daily mental wellness check-ins, mood tracking, and mindfulness games.',
+    title: BRAND_CONFIG.name,
+    description: BRAND_CONFIG.description,
   },
 };
 
@@ -62,7 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${plusJakartaSans.variable} ${jetBrainsMono.variable}`}>
       <body
         suppressHydrationWarning
-        className="font-sans bg-[#ece5de] text-[#8d654c] dark:bg-[#1a1410] dark:text-[#ece5de] min-h-screen antialiased"
+        className="font-sans bg-[#eef6fa] text-[#0f2f42] dark:bg-[#07141a] dark:text-[#eaf4f8] min-h-screen antialiased"
       >
         {children}
       </body>

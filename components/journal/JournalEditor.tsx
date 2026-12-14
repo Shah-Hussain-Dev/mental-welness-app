@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   Bold,
@@ -18,6 +18,7 @@ import {
   X,
 } from 'lucide-react';
 import { BackButton } from '@/components/shared/BackButton';
+import { STORAGE_KEYS } from '@/config/brand';
 import {
   DEFAULT_EMOTIONS,
   getCustomEmotions,
@@ -88,7 +89,7 @@ export function JournalEditor({
   const [hashtags, setHashtags] = useState<string[]>([]);
   const [tagInput, setTagInput] = useState('');
   const [recentTags] = useState<string[]>(() => {
-    const counts = readStorage<Record<string, number>>('mindcheck_hashtag_count', {});
+    const counts = readStorage<Record<string, number>>(STORAGE_KEYS.hashtagCount, {});
     return Object.entries(counts)
       .sort((a, b) => b[1] - a[1])
       .slice(0, 8)
@@ -138,7 +139,7 @@ export function JournalEditor({
     const entry: CustomEmotion = { emoji: customEmoji || '🙂', label: trimmed };
     const updated = [...customEmotions, entry];
     setCustomEmotions(updated);
-    writeStorage('mindcheck_custom_emotions', updated);
+    writeStorage(STORAGE_KEYS.customEmotions, updated);
     setSelectedEmotions((prev) => [...prev, entry.label]);
     setMoodIntensities((prev) => ({ ...prev, [entry.label]: 5 }));
     setCustomName('');
@@ -218,7 +219,7 @@ export function JournalEditor({
   return (
     <div
       className={`min-h-screen ${
-        isDarkMode ? 'bg-[#1a1410]' : 'bg-[#ece5de]'
+        isDarkMode ? 'bg-[#0b161b]' : 'bg-[#f4f8fa]'
       } flex items-center justify-center p-5 py-8 pb-24`}
     >
       <div className="max-w-lg w-full space-y-5 relative">
@@ -233,40 +234,42 @@ export function JournalEditor({
               type="button"
               onClick={onViewEntries}
               aria-label="View saved entries"
-              className={`min-h-[44px] px-4 rounded-full flex items-center gap-2 text-sm font-medium active:scale-95 transition-transform shadow-sm ${
-                isDarkMode ? 'bg-[#2a2218] text-[#ece5de]' : 'bg-white/80 text-[#8d654c]'
+              className={`min-h-[44px] px-4 rounded-full border flex items-center gap-2 text-sm font-medium active:scale-95 transition-transform shadow-sm whitespace-nowrap shrink-0 ${
+                isDarkMode
+                  ? 'bg-[#13222a] border-[#223a46] text-[#eaf2f6]'
+                  : 'bg-white border-[#dce7ee] text-[#133447]'
               }`}
             >
-              <BookOpen className="w-4 h-4 text-[#ffb757]" />
+              <BookOpen className="w-4 h-4 text-[#1677b3]" />
               <span>Saved Entries</span>
             </button>
           )}
         </div>
 
         <div className="text-center space-y-2.5">
-          <div className="w-14 h-14 bg-gradient-to-br from-[#ffb757] to-[#ffb757]/80 rounded-full flex items-center justify-center mx-auto shadow-md">
+          <div className="w-14 h-14 bg-gradient-to-br from-[#1677b3] to-[#126396] rounded-full flex items-center justify-center mx-auto shadow-md shadow-[#1677b3]/20">
             <BookOpen className="w-7 h-7 text-white" strokeWidth={2} />
           </div>
           {showPrompt ? (
             <>
               <h2
                 className={`text-2xl font-semibold text-balance ${
-                  isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+                  isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
                 }`}
               >
                 {prompt || 'How are you feeling today?'}
               </h2>
-              <p className={`text-sm ${isDarkMode ? 'text-[#ece5de]/60' : 'text-[#8d654c]/60'}`}>
+              <p className={`text-sm ${isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'}`}>
                 Take a moment to reflect
               </p>
               <div className="flex justify-center gap-2 pt-1">
                 <button
                   type="button"
                   onClick={() => setPrompt(getNextJournalPrompt())}
-                  className={`min-h-[44px] px-4 py-2 rounded-xl text-sm font-medium flex items-center gap-2 active:scale-95 transition-transform ${
+                  className={`min-h-[44px] px-4 py-2 rounded-xl border text-sm font-medium flex items-center gap-2 active:scale-95 transition-transform whitespace-nowrap shrink-0 ${
                     isDarkMode
-                      ? 'bg-[#2a2218] text-[#ece5de]'
-                      : 'bg-white/75 text-[#8d654c]'
+                      ? 'bg-[#13222a] border-[#223a46] text-[#eaf2f6]'
+                      : 'bg-white border-[#dce7ee] text-[#133447]'
                   }`}
                 >
                   <RefreshCw className="w-4 h-4" />
@@ -275,10 +278,10 @@ export function JournalEditor({
                 <button
                   type="button"
                   onClick={() => setShowPrompt(false)}
-                  className={`min-h-[44px] px-4 py-2 rounded-xl text-sm font-medium flex items-center gap-2 active:scale-95 transition-transform ${
+                  className={`min-h-[44px] px-4 py-2 rounded-xl border text-sm font-medium flex items-center gap-2 active:scale-95 transition-transform whitespace-nowrap shrink-0 ${
                     isDarkMode
-                      ? 'bg-[#2a2218] text-[#ece5de]'
-                      : 'bg-white/75 text-[#8d654c]'
+                      ? 'bg-[#13222a] border-[#223a46] text-[#eaf2f6]'
+                      : 'bg-white border-[#dce7ee] text-[#133447]'
                   }`}
                 >
                   <X className="w-4 h-4" />
@@ -290,12 +293,12 @@ export function JournalEditor({
             <>
               <h2
                 className={`text-2xl font-semibold ${
-                  isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+                  isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
                 }`}
               >
                 Free Writing
               </h2>
-              <p className={`text-sm ${isDarkMode ? 'text-[#ece5de]/60' : 'text-[#8d654c]/60'}`}>
+              <p className={`text-sm ${isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'}`}>
                 Express yourself freely
               </p>
               <button
@@ -304,8 +307,10 @@ export function JournalEditor({
                   setPrompt(getNextJournalPrompt());
                   setShowPrompt(true);
                 }}
-                className={`min-h-[44px] px-4 py-2 rounded-xl text-sm font-medium inline-flex items-center gap-2 ${
-                  isDarkMode ? 'bg-[#2a2218] text-[#ece5de]' : 'bg-white/75 text-[#8d654c]'
+                className={`min-h-[44px] px-4 py-2 rounded-xl border text-sm font-medium inline-flex items-center gap-2 ${
+                  isDarkMode
+                    ? 'bg-[#13222a] border-[#223a46] text-[#eaf2f6]'
+                    : 'bg-white border-[#dce7ee] text-[#133447]'
                 }`}
               >
                 <BookOpen className="w-4 h-4" />
@@ -318,8 +323,10 @@ export function JournalEditor({
         {/* Formatting Toolbar + Textarea */}
         <div className="space-y-2">
           <div
-            className={`flex items-center gap-1 p-1.5 rounded-xl ${
-              isDarkMode ? 'bg-[#2a2218]' : 'bg-white/70'
+            className={`flex items-center gap-1 p-1.5 rounded-xl border ${
+              isDarkMode
+                ? 'bg-[#13222a] border-[#223a46]'
+                : 'bg-white border-[#dce7ee]'
             }`}
           >
             {[
@@ -336,8 +343,8 @@ export function JournalEditor({
                   onClick={() => applyFormat(btn.id)}
                   title={btn.label}
                   aria-label={btn.label}
-                  className={`min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg hover:bg-[#ffb757]/15 active:scale-95 transition-all ${
-                    isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+                  className={`min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg hover:bg-[#1677b3]/10 active:scale-95 transition-all ${
+                    isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -346,7 +353,7 @@ export function JournalEditor({
             })}
             <div
               className={`flex-1 text-right pr-2 text-xs tabular-nums ${
-                isDarkMode ? 'text-[#ece5de]/45' : 'text-[#8d654c]/45'
+                isDarkMode ? 'text-[#9eb7c4]/70' : 'text-[#567282]/70'
               }`}
             >
               {text.length} chars
@@ -358,10 +365,10 @@ export function JournalEditor({
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="Share your thoughts..."
-            className={`w-full h-44 p-4 rounded-2xl resize-none border focus:outline-none focus:ring-2 focus:ring-[#ffb757]/40 ${
+            className={`w-full h-44 p-4 rounded-2xl resize-none border focus:outline-none focus:ring-2 focus:ring-[#1677b3]/35 ${
               isDarkMode
-                ? 'bg-[#2a2218] text-[#ece5de] placeholder-[#ece5de]/40 border-[#8d654c]/25'
-                : 'bg-white/85 text-[#8d654c] placeholder-[#8d654c]/40 border-[#ddc4af]'
+                ? 'bg-[#13222a] text-[#eaf2f6] placeholder-[#9eb7c4]/50 border-[#223a46]'
+                : 'bg-white text-[#133447] placeholder-[#567282]/50 border-[#dce7ee]'
             }`}
           />
         </div>
@@ -370,7 +377,7 @@ export function JournalEditor({
         <div className="space-y-2.5">
           <div className="flex items-center gap-2">
             <Hash
-              className={`w-4 h-4 ${isDarkMode ? 'text-[#ece5de]/65' : 'text-[#8d654c]/65'}`}
+              className={`w-4 h-4 ${isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'}`}
             />
             <input
               type="text"
@@ -385,10 +392,10 @@ export function JournalEditor({
                 }
               }}
               placeholder="Type hashtag and press Enter..."
-              className={`flex-1 min-h-[44px] px-3.5 py-2 rounded-xl text-sm border focus:outline-none focus:ring-2 focus:ring-[#ffb757]/40 ${
+              className={`flex-1 min-h-[44px] px-3.5 py-2 rounded-xl text-sm border focus:outline-none focus:ring-2 focus:ring-[#1677b3]/35 ${
                 isDarkMode
-                  ? 'bg-[#2a2218] text-[#ece5de] placeholder-[#ece5de]/40 border-[#8d654c]/25'
-                  : 'bg-white/85 text-[#8d654c] placeholder-[#8d654c]/40 border-[#ddc4af]'
+                  ? 'bg-[#13222a] text-[#eaf2f6] placeholder-[#9eb7c4]/50 border-[#223a46]'
+                  : 'bg-white text-[#133447] placeholder-[#567282]/50 border-[#dce7ee]'
               }`}
             />
           </div>
@@ -402,10 +409,10 @@ export function JournalEditor({
                     key={tag}
                     type="button"
                     onMouseDown={() => addHashtag(tag)}
-                    className={`min-h-[36px] px-3 py-1 rounded-xl text-xs font-medium ${
+                    className={`min-h-[36px] px-3 py-1 rounded-xl border text-xs font-medium ${
                       isDarkMode
-                        ? 'bg-[#2a2218] text-[#ece5de]/75'
-                        : 'bg-white/75 text-[#8d654c]/80'
+                        ? 'bg-[#13222a] border-[#223a46] text-[#9eb7c4]'
+                        : 'bg-white border-[#dce7ee] text-[#567282]'
                     }`}
                   >
                     #{tag}
@@ -419,7 +426,7 @@ export function JournalEditor({
               {hashtags.map((tag) => (
                 <div
                   key={tag}
-                  className="bg-[#ffb757] text-white px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs font-semibold"
+                  className="bg-[#1677b3] text-white px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs font-semibold"
                 >
                   <span>#{tag}</span>
                   <button
@@ -438,7 +445,7 @@ export function JournalEditor({
 
         {/* Emotions */}
         <div className="space-y-3">
-          <p className={`text-sm font-medium ${isDarkMode ? 'text-[#ece5de]/80' : 'text-[#8d654c]/80'}`}>
+          <p className={`text-sm font-medium ${isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'}`}>
             How are you feeling? (optional)
           </p>
           <div className="flex flex-wrap gap-2">
@@ -449,12 +456,12 @@ export function JournalEditor({
                   key={emo.label}
                   type="button"
                   onClick={() => toggleEmotion(emo.label)}
-                  className={`min-h-[44px] px-3.5 py-2 rounded-xl text-sm font-medium transition-all active:scale-95 flex items-center gap-1.5 ${
+                  className={`min-h-[44px] px-3.5 py-2 rounded-xl border text-sm font-medium transition-all active:scale-95 flex items-center gap-1.5 ${
                     active
-                      ? 'bg-[#ffb757] text-white shadow-sm'
+                      ? 'bg-[#1677b3] border-[#1677b3] text-white shadow-sm'
                       : isDarkMode
-                      ? 'bg-[#2a2218] text-[#ece5de]/80 hover:bg-[#33291d]'
-                      : 'bg-white/75 text-[#8d654c] hover:bg-white'
+                      ? 'bg-[#13222a] border-[#223a46] text-[#eaf2f6] hover:bg-[#1a2f39]'
+                      : 'bg-white border-[#dce7ee] text-[#133447] hover:bg-[#eaf2f6]'
                   }`}
                 >
                   <span>{emo.emoji}</span>
@@ -465,10 +472,10 @@ export function JournalEditor({
             <button
               type="button"
               onClick={() => setShowCustomForm(!showCustomForm)}
-              className={`min-h-[44px] px-3.5 py-2 rounded-xl text-sm font-medium transition-all active:scale-95 flex items-center gap-1.5 ${
+              className={`min-h-[44px] px-3.5 py-2 rounded-xl border text-sm font-medium transition-all active:scale-95 flex items-center gap-1.5 ${
                 isDarkMode
-                  ? 'bg-[#2a2218] text-[#ece5de]/75 hover:bg-[#33291d]'
-                  : 'bg-white/75 text-[#8d654c] hover:bg-white'
+                  ? 'bg-[#13222a] border-[#223a46] text-[#9eb7c4] hover:bg-[#1a2f39]'
+                  : 'bg-white border-[#dce7ee] text-[#567282] hover:bg-[#eaf2f6]'
               }`}
             >
               <Plus className="w-4 h-4" />
@@ -478,8 +485,10 @@ export function JournalEditor({
 
           {showCustomForm && (
             <div
-              className={`p-4 rounded-2xl space-y-2.5 ${
-                isDarkMode ? 'bg-[#2a2218]' : 'bg-white/80'
+              className={`p-4 rounded-2xl border space-y-2.5 ${
+                isDarkMode
+                  ? 'bg-[#13222a] border-[#223a46]'
+                  : 'bg-white border-[#dce7ee]'
               }`}
             >
               <div className="flex items-center gap-2">
@@ -491,8 +500,8 @@ export function JournalEditor({
                   aria-label="Emotion emoji"
                   className={`w-14 min-h-[44px] px-2 py-2 rounded-xl text-center text-lg border ${
                     isDarkMode
-                      ? 'bg-[#1a1410] text-[#ece5de] border-[#8d654c]/25'
-                      : 'bg-white text-[#8d654c] border-[#ddc4af]'
+                      ? 'bg-[#0b161b] text-[#eaf2f6] border-[#223a46]'
+                      : 'bg-[#f4f8fa] text-[#133447] border-[#dce7ee]'
                   }`}
                 />
                 <input
@@ -507,8 +516,8 @@ export function JournalEditor({
                   placeholder="Emotion name (e.g. Exhausted)"
                   className={`flex-1 min-h-[44px] px-3 py-2 rounded-xl text-sm border ${
                     isDarkMode
-                      ? 'bg-[#1a1410] text-[#ece5de] border-[#8d654c]/25'
-                      : 'bg-white text-[#8d654c] border-[#ddc4af]'
+                      ? 'bg-[#0b161b] text-[#eaf2f6] border-[#223a46]'
+                      : 'bg-[#f4f8fa] text-[#133447] border-[#dce7ee]'
                   }`}
                 />
               </div>
@@ -516,7 +525,7 @@ export function JournalEditor({
                 <button
                   type="button"
                   onClick={handleAddCustomEmotion}
-                  className="flex-1 min-h-[44px] bg-[#ffb757] text-white rounded-xl text-sm font-semibold"
+                  className="flex-1 min-h-[44px] bg-[#1677b3] text-white rounded-xl text-sm font-semibold"
                 >
                   Add Emotion
                 </button>
@@ -524,7 +533,7 @@ export function JournalEditor({
                   type="button"
                   onClick={() => setShowCustomForm(false)}
                   className={`flex-1 min-h-[44px] rounded-xl text-sm font-medium ${
-                    isDarkMode ? 'bg-[#1a1410] text-[#ece5de]' : 'bg-[#ece5de] text-[#8d654c]'
+                    isDarkMode ? 'bg-[#1a2f39] text-[#eaf2f6]' : 'bg-[#eaf2f6] text-[#133447]'
                   }`}
                 >
                   Cancel
@@ -535,7 +544,7 @@ export function JournalEditor({
 
           {selectedEmotions.length > 0 && (
             <div className="space-y-3 pt-1">
-              <p className={`text-xs ${isDarkMode ? 'text-[#ece5de]/65' : 'text-[#8d654c]/70'}`}>
+              <p className={`text-xs ${isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'}`}>
                 How intense are these feelings? (1–10)
               </p>
               {selectedEmotions.map((label) => {
@@ -545,17 +554,25 @@ export function JournalEditor({
                 return (
                   <div
                     key={label}
-                    className={`p-3.5 rounded-2xl ${isDarkMode ? 'bg-[#2a2218]' : 'bg-white/75'}`}
+                    className={`p-3.5 rounded-2xl border ${
+                      isDarkMode
+                        ? 'bg-[#13222a] border-[#223a46]'
+                        : 'bg-white border-[#dce7ee]'
+                    }`}
                   >
                     <div className="flex items-center justify-between mb-2">
                       <span
                         className={`text-sm font-medium ${
-                          isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+                          isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
                         }`}
                       >
                         {emo?.emoji} {label}
                       </span>
-                      <span className="text-xs font-bold tabular-nums text-[#ffb757]">
+                      <span
+                        className={`text-xs font-bold tabular-nums ${
+                          isDarkMode ? 'text-[#3ea3df]' : 'text-[#1677b3]'
+                        }`}
+                      >
                         {val}/10
                       </span>
                     </div>
@@ -570,11 +587,11 @@ export function JournalEditor({
                           [label]: parseInt(e.target.value, 10),
                         }))
                       }
-                      className="w-full mindcheck-slider cursor-pointer"
+                      className="w-full wellness-slider cursor-pointer"
                       style={{
-                        background: `linear-gradient(to right, #ffb757 0%, #ffb757 ${pct}%, ${
-                          isDarkMode ? '#1a1410' : '#ddc4af'
-                        } ${pct}%, ${isDarkMode ? '#1a1410' : '#ddc4af'} 100%)`,
+                        background: `linear-gradient(to right, #1677b3 0%, #1677b3 ${pct}%, ${
+                          isDarkMode ? '#1a2f39' : '#dce7ee'
+                        } ${pct}%, ${isDarkMode ? '#1a2f39' : '#dce7ee'} 100%)`,
                       }}
                     />
                   </div>
@@ -594,15 +611,21 @@ export function JournalEditor({
             className="hidden"
           />
           {media ? (
-            <div className={`p-3.5 rounded-2xl ${isDarkMode ? 'bg-[#2a2218]' : 'bg-white/75'}`}>
+            <div
+              className={`p-3.5 rounded-2xl border ${
+                isDarkMode
+                  ? 'bg-[#13222a] border-[#223a46]'
+                  : 'bg-white border-[#dce7ee]'
+              }`}
+            >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 text-sm">
                   {media.type === 'photo' ? (
-                    <ImageIcon className="w-4 h-4 text-[#ffb757]" />
+                    <ImageIcon className="w-4 h-4 text-[#1677b3]" />
                   ) : (
-                    <Video className="w-4 h-4 text-[#ffb757]" />
+                    <Video className="w-4 h-4 text-[#1677b3]" />
                   )}
-                  <span className={isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'}>
+                  <span className={isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'}>
                     {media.type === 'photo' ? 'Photo attached' : 'Video attached'}
                   </span>
                 </div>
@@ -626,13 +649,13 @@ export function JournalEditor({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className={`w-full min-h-[48px] px-4 py-3 rounded-xl text-sm font-medium flex items-center justify-center gap-2 transition-all active:scale-95 ${
+              className={`w-full min-h-[48px] px-4 py-3 rounded-xl border text-sm font-medium flex items-center justify-center gap-2 transition-all active:scale-95 ${
                 isDarkMode
-                  ? 'bg-[#2a2218] text-[#ece5de] hover:bg-[#33291d]'
-                  : 'bg-white/75 text-[#8d654c] hover:bg-white'
+                  ? 'bg-[#13222a] border-[#223a46] text-[#eaf2f6] hover:bg-[#1a2f39]'
+                  : 'bg-white border-[#dce7ee] text-[#133447] hover:bg-[#eaf2f6]'
               }`}
             >
-              <ImageIcon className="w-4 h-4 text-[#ffb757]" />
+              <ImageIcon className="w-4 h-4 text-[#1677b3]" />
               <span>Choose Photo/Video (optional)</span>
             </button>
           )}
@@ -643,7 +666,7 @@ export function JournalEditor({
           <button
             type="button"
             onClick={handleSaveClick}
-            className="w-full min-h-[52px] bg-[#ffb757] text-white py-4 rounded-2xl font-semibold flex items-center justify-center gap-2 shadow-lg shadow-[#ffb757]/20 active:scale-[0.98] transition-transform"
+            className="w-full min-h-[52px] bg-gradient-to-r from-[#1677b3] to-[#126396] text-white py-4 rounded-2xl font-semibold flex items-center justify-center gap-2 shadow-lg shadow-[#1677b3]/20 active:scale-[0.98] transition-transform"
           >
             <span>{isStandalone ? 'Save Entry' : 'Continue'}</span>
             <ChevronRight className="w-5 h-5" />
@@ -652,7 +675,7 @@ export function JournalEditor({
             type="button"
             onClick={onSkip}
             className={`w-full min-h-[44px] py-3 text-sm font-medium ${
-              isDarkMode ? 'text-[#ece5de]/55' : 'text-[#8d654c]/55'
+              isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'
             }`}
           >
             {isStandalone ? 'Cancel' : 'Skip for now'}
@@ -672,36 +695,40 @@ export function JournalEditor({
               initial={{ scale: 0.92, y: 16 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.92, y: 16 }}
-              className={`max-w-sm w-full rounded-3xl p-7 shadow-2xl ${
-                isDarkMode ? 'bg-[#2a2218]' : 'bg-white'
+              className={`max-w-sm w-full rounded-3xl p-7 shadow-2xl border ${
+                isDarkMode
+                  ? 'bg-[#13222a] border-[#223a46]'
+                  : 'bg-white border-[#dce7ee]'
               }`}
             >
-              <div className="w-16 h-16 bg-[#ffb757] rounded-full flex items-center justify-center mx-auto mb-4 shadow-md">
+              <div className="w-16 h-16 bg-[#74a43b] rounded-full flex items-center justify-center mx-auto mb-4 shadow-md">
                 <Check className="w-8 h-8 text-white" strokeWidth={3} />
               </div>
               <h3
                 className={`text-2xl font-semibold text-center mb-1 ${
-                  isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+                  isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
                 }`}
               >
-                Entry Saved! 🌿
+                Entry Saved!
               </h3>
               <p
                 className={`text-sm text-center mb-4 ${
-                  isDarkMode ? 'text-[#ece5de]/70' : 'text-[#8d654c]/70'
+                  isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'
                 }`}
               >
                 Your thoughts have been recorded
               </p>
 
               <div
-                className={`rounded-2xl p-4 mb-5 ${
-                  isDarkMode ? 'bg-[#1a1410]' : 'bg-[#ece5de]/60'
+                className={`rounded-2xl p-4 mb-5 border ${
+                  isDarkMode
+                    ? 'bg-[#0b161b] border-[#223a46]'
+                    : 'bg-[#f4f8fa] border-[#dce7ee]'
                 }`}
               >
                 <p
                   className={`text-sm line-clamp-3 ${
-                    isDarkMode ? 'text-[#ece5de]/85' : 'text-[#8d654c]/85'
+                    isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
                   }`}
                 >
                   {text}
@@ -722,7 +749,7 @@ export function JournalEditor({
                       moodIntensities
                     );
                   }}
-                  className="w-full min-h-[48px] bg-[#ffb757] text-white py-3 rounded-2xl font-semibold flex items-center justify-center gap-2 shadow-lg shadow-[#ffb757]/20"
+                  className="w-full min-h-[48px] bg-gradient-to-r from-[#1677b3] to-[#126396] text-white py-3 rounded-2xl font-semibold flex items-center justify-center gap-2 shadow-lg shadow-[#1677b3]/20"
                 >
                   <span>Done</span>
                   <Check className="w-4 h-4" />
@@ -748,7 +775,7 @@ export function JournalEditor({
                       setShowConfirmModal(false);
                     }}
                     className={`w-full min-h-[44px] py-3 rounded-2xl text-sm font-medium ${
-                      isDarkMode ? 'bg-[#1a1410] text-[#ece5de]' : 'bg-[#ece5de] text-[#8d654c]'
+                      isDarkMode ? 'bg-[#1a2f39] text-[#eaf2f6]' : 'bg-[#eaf2f6] text-[#133447]'
                     }`}
                   >
                     Write Another Entry

@@ -1,3 +1,5 @@
+import { STORAGE_KEYS } from '@/config/brand';
+import { readStorage, writeStorage } from '@/lib/storage';
 import type { CustomEmotion } from '@/types/mindcheck';
 
 export const JOURNAL_PROMPTS: string[] = [
@@ -25,20 +27,15 @@ export const JOURNAL_PROMPTS: string[] = [
 
 export function getNextJournalPrompt(): string {
   if (typeof window === 'undefined') return JOURNAL_PROMPTS[0];
-  let used: number[] = [];
-  try {
-    used = JSON.parse(window.localStorage.getItem('mindcheck_used_journal_prompts') || '[]');
-  } catch {
+  let used = readStorage<number[]>(STORAGE_KEYS.usedJournalPrompts, []);
+  if (!Array.isArray(used) || used.length >= JOURNAL_PROMPTS.length) {
     used = [];
-  }
-  if (used.length >= JOURNAL_PROMPTS.length) {
-    used = [];
-    window.localStorage.setItem('mindcheck_used_journal_prompts', '[]');
+    writeStorage(STORAGE_KEYS.usedJournalPrompts, used);
   }
   const available = JOURNAL_PROMPTS.map((_, idx) => idx).filter((idx) => !used.includes(idx));
   const chosen = available[Math.floor(Math.random() * available.length)] ?? 0;
   used.push(chosen);
-  window.localStorage.setItem('mindcheck_used_journal_prompts', JSON.stringify(used));
+  writeStorage(STORAGE_KEYS.usedJournalPrompts, used);
   return JOURNAL_PROMPTS[chosen];
 }
 
@@ -171,11 +168,7 @@ export function suggestEmotionEmoji(name: string): string {
 
 export function getCustomEmotions(): CustomEmotion[] {
   if (typeof window === 'undefined') return [];
-  try {
-    return JSON.parse(window.localStorage.getItem('mindcheck_custom_emotions') || '[]');
-  } catch {
-    return [];
-  }
+  return readStorage<CustomEmotion[]>(STORAGE_KEYS.customEmotions, []);
 }
 
 export function getEmotionEmoji(label: string): string {

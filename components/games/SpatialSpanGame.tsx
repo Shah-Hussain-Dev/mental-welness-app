@@ -177,7 +177,7 @@ export function SpatialSpanGame({
     return (
       <div
         className={`min-h-screen ${
-          isDarkMode ? 'bg-[#1a1410]' : 'bg-[#ece5de]'
+          isDarkMode ? 'bg-[#0b161b]' : 'bg-[#f4f8fa]'
         } flex items-center justify-center p-6`}
       >
         <div className="max-w-md w-full text-center relative">
@@ -187,10 +187,16 @@ export function SpatialSpanGame({
             </div>
           )}
 
-          <p className="text-sm font-semibold text-[#5b8db8] mb-2">Spatial Span</p>
+          <p
+            className={`text-sm font-semibold mb-2 ${
+              isDarkMode ? 'text-[#3ea3df]' : 'text-[#1677b3]'
+            }`}
+          >
+            Spatial Span
+          </p>
           <h1
             className={`text-4xl font-bold mb-8 ${
-              isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+              isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
             }`}
           >
             Memory Grid
@@ -200,16 +206,18 @@ export function SpatialSpanGame({
             {Array.from({ length: 16 }).map((_, idx) => (
               <motion.div
                 key={idx}
-                className={`aspect-square rounded-lg ${
-                  isDarkMode ? 'bg-[#2a2218]' : 'bg-white/60'
+                className={`aspect-square rounded-lg border ${
+                  isDarkMode
+                    ? 'bg-[#13222a] border-[#223a46]'
+                    : 'bg-white border-[#dce7ee]'
                 }`}
                 animate={
                   idx === 1 || idx === 6 || idx === 11
                     ? {
                         backgroundColor: [
-                          isDarkMode ? '#2a2218' : '#ffffff99',
-                          '#ffb757',
-                          isDarkMode ? '#2a2218' : '#ffffff99',
+                          isDarkMode ? '#13222a' : '#ffffff',
+                          '#1677b3',
+                          isDarkMode ? '#13222a' : '#ffffff',
                         ],
                         scale: [1, 1.08, 1],
                       }
@@ -226,15 +234,18 @@ export function SpatialSpanGame({
           </div>
 
           <div
-            className={`${
-              isDarkMode ? 'bg-[#2a2218]' : 'bg-white/80'
+            className={`border ${
+              isDarkMode ? 'bg-[#13222a] border-[#223a46]' : 'bg-white border-[#dce7ee]'
             } rounded-2xl p-6 mb-8 text-left space-y-2`}
           >
-            <p className={`${isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'} leading-relaxed`}>
-              Watch the <span className="font-semibold text-[#ffb757]">orange squares</span> flash
-              in sequence, then tap them back in the <strong>same order</strong>!
+            <p className={`${isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'} leading-relaxed`}>
+              Watch the{' '}
+              <span className={`font-semibold ${isDarkMode ? 'text-[#3ea3df]' : 'text-[#1677b3]'}`}>
+                blue squares
+              </span>{' '}
+              flash in sequence, then tap them back in the <strong>same order</strong>!
             </p>
-            <p className={`text-sm ${isDarkMode ? 'text-[#ece5de]/70' : 'text-[#8d654c]/70'}`}>
+            <p className={`text-sm ${isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'}`}>
               Test your spatial working memory and attention.
             </p>
           </div>
@@ -242,7 +253,7 @@ export function SpatialSpanGame({
           <button
             type="button"
             onClick={() => setStarted(true)}
-            className="w-full min-h-[52px] bg-gradient-to-r from-[#ff8a65] to-[#ff7043] text-white font-semibold py-4 rounded-2xl shadow-lg flex items-center justify-center gap-2 mb-3 active:scale-[0.98] transition-transform"
+            className="w-full min-h-[52px] bg-gradient-to-r from-[#1677b3] to-[#126396] text-white font-semibold py-4 rounded-2xl shadow-lg shadow-[#1677b3]/20 flex items-center justify-center gap-2 mb-3 active:scale-[0.98] transition-transform"
           >
             <span>Start Challenge</span>
             <ChevronRight className="w-5 h-5" />
@@ -254,8 +265,8 @@ export function SpatialSpanGame({
               onClick={onSkip}
               className={`w-full min-h-[44px] py-3 rounded-2xl font-medium transition-colors ${
                 isDarkMode
-                  ? 'text-[#ece5de]/60 hover:text-[#ece5de]'
-                  : 'text-[#8d654c]/60 hover:text-[#8d654c]'
+                  ? 'text-[#9eb7c4] hover:text-[#eaf2f6]'
+                  : 'text-[#567282] hover:text-[#133447]'
               }`}
             >
               Skip for now
@@ -267,7 +278,7 @@ export function SpatialSpanGame({
   }
 
   return (
-    <div className={`min-h-screen ${isDarkMode ? 'bg-[#1a1410]' : 'bg-[#ece5de]'} flex flex-col`}>
+    <div className={`min-h-screen ${isDarkMode ? 'bg-[#0b161b]' : 'bg-[#f4f8fa]'} flex flex-col`}>
       <div className="p-6 pb-4">
         <div className="max-w-md mx-auto">
           <div className="flex items-center justify-between mb-3">
@@ -277,18 +288,20 @@ export function SpatialSpanGame({
                   type="button"
                   onClick={onBack}
                   aria-label="Go back"
-                  className={`w-11 h-11 ${
-                    isDarkMode ? 'bg-[#2a2218]' : 'bg-white/70'
+                  className={`w-11 h-11 border ${
+                    isDarkMode
+                      ? 'bg-[#13222a] border-[#223a46]'
+                      : 'bg-white border-[#dce7ee]'
                   } rounded-full flex items-center justify-center active:scale-95 transition-transform`}
                 >
                   <ArrowLeft
-                    className={`w-5 h-5 ${isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'}`}
+                    className={`w-5 h-5 ${isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'}`}
                   />
                 </button>
               )}
               <h2
                 className={`text-lg font-semibold ${
-                  isDarkMode ? 'text-[#ece5de]' : 'text-[#8d654c]'
+                  isDarkMode ? 'text-[#eaf2f6]' : 'text-[#133447]'
                 }`}
               >
                 Spatial Span Game
@@ -296,15 +309,19 @@ export function SpatialSpanGame({
             </div>
             <span
               className={`text-sm font-medium tabular-nums ${
-                isDarkMode ? 'text-[#ece5de]/70' : 'text-[#8d654c]/70'
+                isDarkMode ? 'text-[#9eb7c4]' : 'text-[#567282]'
               }`}
             >
               Trial {trialCount + 1}
             </span>
           </div>
-          <div className="w-full h-1.5 bg-white/30 rounded-full overflow-hidden">
+          <div
+            className={`w-full h-1.5 rounded-full overflow-hidden ${
+              isDarkMode ? 'bg-[#1a2f39]' : 'bg-[#dce7ee]'
+            }`}
+          >
             <motion.div
-              className="h-full bg-[#ffb757]"
+              className="h-full bg-[#1677b3]"
               animate={{ width: `${Math.min((trialCount + 1) * 8, 95)}%` }}
               transition={{ duration: 0.25 }}
             />
@@ -315,19 +332,23 @@ export function SpatialSpanGame({
       <div className="px-6 pb-4">
         <div className="max-w-md mx-auto">
           <div
-            className={`w-full h-[108px] flex flex-col items-center justify-center rounded-2xl p-4 text-sm text-center transition-colors ${
+            className={`w-full h-[108px] flex flex-col items-center justify-center rounded-2xl p-4 text-sm text-center border transition-colors ${
               phase === 'feedback'
                 ? feedbackType === 'correct'
-                  ? 'bg-green-100 text-green-800 dark:bg-green-900/35 dark:text-green-200'
-                  : 'bg-red-100 text-red-800 dark:bg-red-900/35 dark:text-red-200'
+                  ? 'bg-[#eef6e5] border-[#74a43b]/30 text-[#4c7322] dark:bg-[#74a43b]/20 dark:border-[#74a43b]/40 dark:text-[#b4de7b]'
+                  : 'bg-red-50 border-red-200 text-red-700 dark:bg-red-900/30 dark:border-red-800/40 dark:text-red-200'
                 : isDarkMode
-                ? 'bg-[#2a2218] text-[#ece5de]/85'
-                : 'bg-white/70 text-[#8d654c]/85'
+                ? 'bg-[#13222a] border-[#223a46] text-[#eaf2f6]'
+                : 'bg-white border-[#dce7ee] text-[#133447]'
             }`}
           >
             {phase === 'showing' && (
               <>
-                <Eye className="w-6 h-6 text-[#ffb757] mb-1.5" />
+                <Eye
+                  className={`w-6 h-6 mb-1.5 ${
+                    isDarkMode ? 'text-[#3ea3df]' : 'text-[#1677b3]'
+                  }`}
+                />
                 <p>
                   <strong>Watch carefully!</strong> Remember the sequence...
                 </p>
@@ -375,14 +396,14 @@ export function SpatialSpanGame({
                   onClick={() => handleCellTap(idx)}
                   disabled={phase !== 'input'}
                   whileTap={phase === 'input' ? { scale: 0.92 } : undefined}
-                  className={`aspect-square rounded-2xl transition-all flex items-center justify-center ${
+                  className={`aspect-square rounded-2xl border transition-all flex items-center justify-center ${
                     isFlashing
-                      ? 'bg-[#ffb757] shadow-xl scale-105'
+                      ? 'bg-[#1677b3] border-[#1677b3] shadow-xl scale-105'
                       : isPicked
-                      ? 'bg-[#ffb757] shadow-md'
+                      ? 'bg-[#74a43b] border-[#74a43b] shadow-md'
                       : isDarkMode
-                      ? 'bg-[#2a2218]'
-                      : 'bg-white/65'
+                      ? 'bg-[#13222a] border-[#223a46]'
+                      : 'bg-white border-[#dce7ee]'
                   }`}
                 >
                   <AnimatePresence>

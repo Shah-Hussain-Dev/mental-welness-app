@@ -13,7 +13,9 @@ import { OnboardingFlow } from '@/components/onboarding/OnboardingFlow';
 import { ProfileScreen } from '@/components/profile/ProfileScreen';
 import { OfflineIndicator } from '@/components/pwa/OfflineIndicator';
 import { ServiceWorkerRegister } from '@/components/pwa/ServiceWorkerRegister';
+import { BrandLogo } from '@/components/shared/BrandLogo';
 import { TrendsScreen } from '@/components/trends/TrendsScreen';
+import { STORAGE_KEYS } from '@/config/brand';
 import {
   getOrCreateUserId,
   logAppError,
@@ -34,17 +36,17 @@ type SubView =
 
 const emptySubscribe = () => () => {};
 
-export default function MindCheckPage() {
+export default function YoloHealthWellnessPage() {
   const mounted = useSyncExternalStore(
     emptySubscribe,
     () => true,
     () => false
   );
   const [isOnboarded, setIsOnboarded] = useState<boolean>(() =>
-    Boolean(readStorage<boolean>('mindcheck_onboarded', false))
+    Boolean(readStorage<boolean>(STORAGE_KEYS.onboarded, false))
   );
   const [isDarkMode, setIsDarkMode] = useState<boolean>(() =>
-    Boolean(readStorage<boolean>('mindcheck_dark_mode', false))
+    Boolean(readStorage<boolean>(STORAGE_KEYS.darkMode, false))
   );
   const [currentTab, setCurrentTab] = useState<AppTab>('home');
   const [checkInStage, setCheckInStage] = useState<FlowStage>('selector');
@@ -73,12 +75,12 @@ export default function MindCheckPage() {
   const handleToggleDarkMode = () => {
     const next = !isDarkMode;
     setIsDarkMode(next);
-    writeStorage('mindcheck_dark_mode', next);
+    writeStorage(STORAGE_KEYS.darkMode, next);
     document.documentElement.classList.toggle('dark', next);
   };
 
   const handleCompleteOnboarding = (startCheckIn = false) => {
-    writeStorage('mindcheck_onboarded', true);
+    writeStorage(STORAGE_KEYS.onboarded, true);
     setIsOnboarded(true);
     setSubView(null);
     setCheckInStage('selector');
@@ -86,7 +88,7 @@ export default function MindCheckPage() {
   };
 
   const handleLogout = () => {
-    removeStorage('mindcheck_onboarded');
+    removeStorage(STORAGE_KEYS.onboarded);
     setIsOnboarded(false);
     setSubView(null);
     setCheckInStage('selector');
@@ -119,8 +121,9 @@ export default function MindCheckPage() {
 
   if (!mounted) {
     return (
-      <div className="min-h-screen bg-[#ece5de] flex items-center justify-center">
-        <div className="w-10 h-10 rounded-full border-2 border-[#ffb757] border-t-transparent animate-spin" />
+      <div className="min-h-screen bg-[#f4f8fa] dark:bg-[#0b161b] flex flex-col items-center justify-center gap-4">
+        <BrandLogo size="md" priority />
+        <div className="w-8 h-8 rounded-full border-2 border-[#1677b3] border-t-transparent animate-spin" />
       </div>
     );
   }
