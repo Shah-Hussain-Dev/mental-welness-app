@@ -1,11 +1,12 @@
-const CACHE_NAME = 'mental-wellness-pwa-v4';
+const CACHE_NAME = 'mental-wellness-pwa-v5';
 const STATIC_ASSETS = [
   '/manifest.webmanifest',
   '/assets/aistudio/iit-logo_0eb8b1a6.jpeg',
+  '/favicon.ico',
+  '/icons/favicon-32x32.png',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/icons/apple-touch-icon.png',
-  '/icons/icon.svg',
 ];
 
 self.addEventListener('install', (event) => {

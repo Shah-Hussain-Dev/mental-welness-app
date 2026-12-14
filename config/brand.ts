@@ -54,7 +54,7 @@ export const BRAND_CONFIG = {
     },
   },
   pwa: {
-    cacheName: 'mental-wellness-pwa-v4',
+    cacheName: 'mental-wellness-pwa-v5',
     backgroundColor: '#eef6fa',
     themeColorLight: '#eef6fa',
     themeColorDark: '#07141a',

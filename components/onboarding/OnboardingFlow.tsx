@@ -84,9 +84,7 @@ export function OnboardingFlow({ onComplete, onStartCheckIn }: OnboardingFlowPro
               transition={{ duration: 0.45 }}
               className="flex flex-col items-center gap-4"
             >
-              <div className="bg-white/95 border border-[#dce7ee] rounded-3xl px-6 py-4 shadow-sm">
-                <BrandLogo size="lg" priority showLabel={false} />
-              </div>
+              <BrandLogo size="lg" priority showLabel={false} />
 
               <div className="relative w-28 h-24 flex items-center justify-center">
                 <div className="absolute inset-0 bg-gradient-to-br from-[#1677b3]/20 to-[#74a43b]/20 rounded-full blur-2xl" />

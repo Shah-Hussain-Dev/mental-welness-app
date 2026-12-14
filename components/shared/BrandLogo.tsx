@@ -36,28 +36,32 @@ export function BrandLogo({
 }: BrandLogoProps) {
   const [imgFailed, setImgFailed] = useState(false);
 
-  const badgeClass = isDarkMode
-    ? 'inline-flex items-center shrink-0 bg-white/95 rounded-xl px-2 py-1 shadow-sm border border-white/80'
-    : 'inline-flex items-center shrink-0 bg-white rounded-xl px-2 py-1 shadow-xs border border-[#d0e3ee]/70';
+  const logoElement = !imgFailed ? (
+    <Image
+      src={BRAND_CONFIG.logo.localSrc}
+      alt={BRAND_CONFIG.logo.alt}
+      width={BRAND_CONFIG.logo.width}
+      height={BRAND_CONFIG.logo.height}
+      priority={priority}
+      referrerPolicy="no-referrer"
+      onError={() => setImgFailed(true)}
+      className={`${SIZE_CLASSES[size]} object-contain select-none shrink-0 ${
+        isDarkMode ? 'rounded-lg' : 'mix-blend-multiply'
+      }`}
+    />
+  ) : (
+    <HeartPulse className="w-6 h-6 text-[#1677b3] shrink-0" />
+  );
 
   return (
     <div className={`inline-flex items-center gap-3 min-w-0 ${className}`}>
-      <div className={badgeClass}>
-        {!imgFailed ? (
-          <Image
-            src={BRAND_CONFIG.logo.localSrc}
-            alt={BRAND_CONFIG.logo.alt}
-            width={BRAND_CONFIG.logo.width}
-            height={BRAND_CONFIG.logo.height}
-            priority={priority}
-            referrerPolicy="no-referrer"
-            onError={() => setImgFailed(true)}
-            className={`${SIZE_CLASSES[size]} object-contain rounded-lg select-none`}
-          />
-        ) : (
-          <HeartPulse className="w-6 h-6 text-[#1677b3]" />
-        )}
-      </div>
+      {isDarkMode ? (
+        <div className="inline-flex items-center shrink-0 bg-white/95 rounded-xl px-2 py-1">
+          {logoElement}
+        </div>
+      ) : (
+        logoElement
+      )}
       {showLabel && (
         <div className="min-w-0 flex flex-col">
           <span
